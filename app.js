@@ -1204,16 +1204,16 @@ const TEAM=[
 /* More layers from the profiles (1 Dec 2026): the tests and assessments a clinician's page names, what a family may care about most, and a few
    more parts of each concern. Every line is from the clinician's own page. */
 const MT_MORE={
- 'harry-singh':{tests:{eeg:'Has set up private paediatric EEG services'},pref:{teach:'Associate Professor and paediatric academic lead at Bond University'}},
- 'yeeshu-singh-sudan':{tests:{eeg:'Trained in EEG at Cleveland Clinic and certified to read EEGs'},pref:{parents:'Parents are part of the decision at every step',hospital:'Has worked at Queensland Children’s Hospital since 2018',teach:'Has written research papers and book chapters'}},
- 'david-coman':{pref:{hospital:'Holds a public children’s hospital appointment',teach:'Teaches medical students and paediatric trainees'}},
- 'amol-moray':{tests:{echo:'Does the heart ultrasound himself, with an ECG'},pref:{parents:'Helps families understand and manage heart conditions'}},
- 'ravi-tankala':{pref:{parents:'A compassionate, family-centred approach'},asp:{'brain:cp':'Complex neurological conditions such as cerebral palsy','breathing:asthma':'Asthma','breathing:allergy':'Respiratory and allergic conditions','breathing:long':'Chronic respiratory disorders'}},
- 'sameer-dal':{pref:{hospital:'Works at Queensland Children’s Hospital',teach:'Has contributed research papers and book chapters'},asp:{'brain:hard':'Drug-refractory epilepsy and epilepsy surgery'}},
- 'upasana-kapoor':{pref:{parents:'Teaches parents and guardians as part of care',years:'Over 15 years’ experience'},asp:{'breathing:asthma':'Extensive knowledge and experience in asthma'}},
- 'rishi-bolia':{tests:{scope:'Accredited for paediatric gastroscopy and colonoscopy'},pref:{short:'Flexible new and review appointments with short wait times',teach:'Over 100 publications in journals and textbooks',years:'Over a decade in the field'},asp:{'tummy:ibd':'A particular interest in inflammatory bowel disease'}},
- 'leith-stewart':{tests:{ados:'Autism Diagnostic Observation Schedule (ADOS-2) assessments'},pref:{parents:'Works closely with parents, caregivers and teachers',teach:'A university teaching associate',years:'Over two decades with children'}}};
-TEAM.forEach(c=>{const m=MT_MORE[c.id]||{};c.tests=m.tests||{};c.pref=m.pref||{};Object.assign(c.asp,m.asp||{});});
+ 'harry-singh':{tests:{eeg:1},style:{thorough:'Associate Professor and paediatric academic lead at Bond University'}},
+ 'yeeshu-singh-sudan':{tests:{eeg:1},style:{together:'Parents are part of the decision at every step',thorough:'Has written research papers and book chapters'},pref:{hospital:'Has worked at Queensland Children’s Hospital since 2018'}},
+ 'david-coman':{style:{thorough:'Researches inherited genetic disorders in children'},pref:{hospital:'Holds a public children’s hospital appointment'}},
+ 'amol-moray':{tests:{echo:1},style:{explain:'Helps families understand and manage heart conditions',warm:'Cares for children with compassion'},pref:{team:'Works closely with your GP and paediatrician'}},
+ 'ravi-tankala':{style:{warm:'Builds strong connections with his young patients',together:'A compassionate, family-centred approach'},pref:{parent:'A paediatrician and a father'}},
+ 'sameer-dal':{style:{thorough:'Has contributed research papers and book chapters'},pref:{hospital:'Works at Queensland Children’s Hospital'}},
+ 'upasana-kapoor':{style:{explain:'Teaches parents and guardians as part of care',together:'Collaborative care for the whole family'},pref:{years:'Over 15 years’ experience'}},
+ 'rishi-bolia':{tests:{scope:1},style:{thorough:'Over 100 publications in journals and textbooks'},pref:{short:'Flexible new and review appointments with short wait times',years:'Over a decade in the field'}},
+ 'leith-stewart':{tests:{ados:1},style:{practical:'Practical therapy plans that carry into everyday life',together:'Works closely with parents, caregivers and teachers'},pref:{team:'Works with paediatricians and teachers',years:'Over two decades with children'}}};
+TEAM.forEach(c=>{const m=MT_MORE[c.id]||{};c.tests=m.tests||{};c.pref=m.pref||{};c.style=m.style||{};});
 /* Under 18s only (the founder, 1 Dec 2026). The photos are AI-made and show no real people. */
 /* Onboarded clinicians from the founder's list (1 Dec 2026). Only a name and a title are known, so nothing else is claimed. */
 [['shilpa-marathe','Dr Shilpa Marathe','Paediatric Cardiologist',{heart:[2,'Paediatric cardiologist']},{}],
@@ -1222,7 +1222,7 @@ TEAM.forEach(c=>{const m=MT_MORE[c.id]||{};c.tests=m.tests||{};c.pref=m.pref||{}
  ['harini-sundaraman','Dr Harini Sundaraman','Child and Adolescent Psychiatrist',{mind:[2,'Child and adolescent psychiatrist']},{}],
  ['helen-buntain','Dr Helen Buntain','Paediatric Respiratory Physician',{breathing:[2,'Paediatric respiratory physician']},{'breathing:asthma':1,'breathing:long':1}]
 ].forEach(([id,name,role,fit,asp])=>{const why=Object.values(fit)[0][1];Object.keys(asp).forEach(k=>{asp[k]=why;});
-  TEAM.push({id,name,role,quals:'',general:id==='irene-skiathitis',ages:id==='harini-sundaraman'?['child','teen']:['baby','toddler','child','teen'],rooms:[],langs:[],bio:'',fit,asp,tests:{},pref:{}});});
+  TEAM.push({id,name,role,quals:'',general:id==='irene-skiathitis',ages:id==='harini-sundaraman'?['child','teen']:['baby','toddler','child','teen'],rooms:[],langs:[],bio:'',fit,asp,tests:{},pref:{},style:{}});});
 /* For now every list leads with one clinician, at the founder's request: he covers general paediatrics and neurology. */
 const MT_PIN='harry-singh';
 /* The groups on the Our team page, in parents' words, with the specialty's own name beside each. A clinician can sit in more than one. */
@@ -1238,21 +1238,23 @@ const CL_ADULT=[{id:'meng-tan',name:'Dr Meng Tan',role:'Adult Neurologist & Epil
   bio:'Finished his neurology training in Brisbane, then spent four years at the Mayo Clinic and eight in Melbourne. Returned to Queensland in 2017 as Director of Neurology for Gold Coast Health.'}];
 const MT_WHO=[{v:'baby',label:'A baby',sub:'Under 1',chip:'For a baby',photo:'img/who-baby.jpg'},{v:'toddler',label:'A toddler',sub:'1 to 3',chip:'For a toddler',photo:'img/who-toddler.jpg'},{v:'child',label:'A child',sub:'4 to 12',chip:'For a child',photo:'img/who-child.jpg'},{v:'teen',label:'A teenager',sub:'13 to 17',chip:'For a teenager',photo:'img/who-teen.jpg'}];
 const MT_HELP=[{v:'doctor',label:'A doctor',sub:'Paediatricians and specialists',chip:'A doctor'},{v:'therapy',label:'A therapist',sub:'Occupational therapy',chip:'A therapist'},{v:'any',label:'Not sure',chip:''}];
-/* A test is offered only under the concern it belongs to. */
-const MT_NEED=[{v:'eeg',area:'brain',label:'An EEG',sub:'A brain wave test',chip:'An EEG'},{v:'echo',area:'heart',label:'A heart ultrasound or ECG',chip:'A heart ultrasound or ECG'},{v:'ados',area:'dev',label:'An autism assessment',chip:'An autism assessment'},{v:'scope',area:'tummy',label:'A gastroscopy or colonoscopy',chip:'A gastroscopy or colonoscopy'},{v:'any',label:'No, or not sure',chip:''}];
-const MT_PREF=[{v:'short',label:'A short wait',chip:'A short wait'},{v:'parents',label:'Being part of every decision',chip:'Part of every decision'},{v:'hospital',label:'Also works at a children’s hospital',chip:'Children’s hospital'},{v:'teach',label:'Teaches or does research',chip:'Teaches or researches'},{v:'years',label:'Many years of experience',chip:'Many years of experience'},{v:'any',label:'Nothing in particular',chip:''}];
+/* Nothing diagnostic is asked (the founder, 2 Dec 2026): no "which part", no tests, no condition names. After the area, the questions are
+   about fit: how a family likes to work with a clinician, what else matters, language and place. Ask, never infer. */
+const MT_NEED=[{v:'eeg'},{v:'echo'},{v:'ados'},{v:'scope'}];
+const MT_STYLE=[{v:'together',label:'We decide together',sub:'Shared decisions',chip:'Decide together'},{v:'explain',label:'Explains things clearly',sub:'Takes time to teach',chip:'Clear explanations'},{v:'warm',label:'Warm with my child',sub:'Gentle and kind',chip:'Warm with my child'},{v:'practical',label:'Practical steps',sub:'For home and school',chip:'Practical steps'},{v:'thorough',label:'Thorough and research-minded',sub:'Likes the detail',chip:'Research-minded'},{v:'any',label:'No preference',chip:''}];
+const MT_PREF=[{v:'short',label:'A short wait',chip:'A short wait'},{v:'years',label:'Many years of experience',chip:'Many years of experience'},{v:'parent',label:'A parent too',chip:'A parent too'},{v:'team',label:'Works with our GP and school',chip:'Works with our GP and school'},{v:'hospital',label:'Also works at a children’s hospital',chip:'Children’s hospital'},{v:'any',label:'Nothing in particular',chip:''}];
 /* What it is about. The parent picks; the page never works it out for them. `only` limits an answer to some ages. */
 const MT_AREAS=[
  {key:'general',label:'Not sure',sub:'Or general health',chip:'General health'},
- {key:'dev',label:'Development',sub:'Learning or behaviour',chip:'Development',aspects:[['autism','Autism'],['adhd','Attention or ADHD'],['learning','Learning'],['behaviour','Behaviour'],['delay','Talking, moving or playing']]},
- {key:'brain',label:'Brain',sub:'Seizures or headaches',chip:'Brain',aspects:[['seizures','Seizures or epilepsy'],['hard','Epilepsy that is hard to control'],['headache','Headaches'],['movement','Movement or muscles'],['cp','Cerebral palsy']]},
+ {key:'dev',label:'Development',sub:'Learning and behaviour',chip:'Development',aspects:[['autism','Autism'],['adhd','Attention or ADHD'],['learning','Learning'],['behaviour','Behaviour'],['delay','Talking, moving or playing']]},
+ {key:'brain',label:'Brain',sub:'Brain and nerves',chip:'Brain',aspects:[['seizures','Seizures or epilepsy'],['hard','Epilepsy that is hard to control'],['headache','Headaches'],['movement','Movement or muscles'],['cp','Cerebral palsy']]},
  {key:'heart',label:'Heart',sub:'Heart and circulation',chip:'Heart'},
- {key:'tummy',label:'Tummy',sub:'Bowel or eating',chip:'Tummy',aspects:[['constipation','Constipation'],['reflux','Reflux'],['pain','Tummy pain'],['coeliac','Coeliac disease'],['ibd','Inflammatory bowel disease'],['eating','Eating and nutrition']]},
- {key:'breathing',label:'Breathing',sub:'Asthma or allergy',chip:'Breathing',aspects:[['asthma','Asthma'],['allergy','Allergy'],['long','Long-term breathing problems']]},
+ {key:'tummy',label:'Tummy',sub:'Tummy and bowel',chip:'Tummy',aspects:[['constipation','Constipation'],['reflux','Reflux'],['pain','Tummy pain'],['coeliac','Coeliac disease'],['ibd','Inflammatory bowel disease'],['eating','Eating and nutrition']]},
+ {key:'breathing',label:'Breathing',sub:'Lungs and airways',chip:'Breathing',aspects:[['asthma','Asthma'],['allergy','Allergy'],['long','Long-term breathing problems']]},
  {key:'newborn',label:'Newborn',sub:'A new baby',chip:'Newborn',only:['baby']},
- {key:'skills',label:'Everyday skills',sub:'Movement or senses',chip:'Everyday skills',aspects:[['motor','Movement and coordination'],['sensory','Sensory needs'],['play','Play and getting along']]},
- {key:'mind',label:'Feelings',sub:'Worries or mood',chip:'Feelings'},
- {key:'genetic',label:'Genes',sub:'Genetic or metabolic',chip:'Genes'}];
+ {key:'skills',label:'Everyday skills',sub:'Movement and play',chip:'Everyday skills',aspects:[['motor','Movement and coordination'],['sensory','Sensory needs'],['play','Play and getting along']]},
+ {key:'mind',label:'Feelings',sub:'Worries and mood',chip:'Feelings'},
+ {key:'genetic',label:'Genes',sub:'Inherited conditions',chip:'Genes'}];
 /* One small picture for each area, so the choice can be made at a glance (the founder asked for this step to be simpler). */
 const MT_ICON={general:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.9"/><circle cx="12" cy="16.9" r=".7" fill="currentColor"/>',
  dev:'<rect x="4" y="12.5" width="7" height="7" rx="1.5"/><rect x="13" y="12.5" width="7" height="7" rx="1.5"/><rect x="8.5" y="4" width="7" height="7" rx="1.5"/>',
@@ -1264,8 +1266,8 @@ const MT_ICON={general:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.6a2.5 2.5
  skills:'<circle cx="12" cy="5" r="2"/><path d="M12 7.500V13M7.500 10.500 12 9l4.500 2M12 13l-3 6.500M12 13l3 6.500"/>',
  mind:'<circle cx="12" cy="12" r="9"/><path d="M8.500 14c1 1.500 2.200 2.200 3.500 2.200s2.500-.7 3.500-2.200"/><circle cx="9" cy="10" r=".7" fill="currentColor"/><circle cx="15" cy="10" r=".7" fill="currentColor"/>',
  genetic:'<path d="M8 3c0 5 8 5 8 9s-8 4-8 9"/><path d="M16 3c0 5-8 5-8 9s8 4 8 9"/><path d="M9.500 6.500h5M9.500 17.500h5"/>'};
-const MT_ORDER=['who','area','aspect','help','need','pref','lang','where'];
-const MT_TITLE={who:'Who is it for?',area:'What is it about?',aspect:'Which part of it?',help:'What kind of help?',need:'Do you need a test or assessment?',pref:'What matters most to you?',lang:'Preferred language?',where:'Where would you like to be seen?'};
+const MT_ORDER=['who','area','help','style','pref','lang','where'];
+const MT_TITLE={who:'Who is it for?',area:'What is it about?',aspect:'Which part of it?',help:'What kind of help?',style:'How would you like them to work with you?',pref:'What else matters to you?',lang:'Preferred language?',where:'Where would you like to be seen?'};
 const MT_LANGS=[...new Set(TEAM.flatMap(c=>c.langs))].sort();
 const MT_MIN=3,MT_MAX=3;
 const MT_W={noneExact:'Nobody matches every answer, so these are the closest.',noneLang:'Nobody here lists that language, so these are the closest.',
@@ -1280,16 +1282,16 @@ const mtSet=v=>v!==undefined&&v!==null&&v!=='any';
 const mtAt=r=>r==='Brisbane'?'in Brisbane':'on the '+r,mtRooms=c=>c.rooms.map(mtAt).join(' and ');
 const mtArea=k=>MT_AREAS.find(x=>x.key===k);
 /* What each answer asks of a clinician. An answer narrows the list only once it is given. */
-const mtHas={help:(c,v)=>v==='therapy'?!!c.allied:!c.allied,need:(c,v)=>!!c.tests[v],pref:(c,v)=>!!c.pref[v],lang:(c,v)=>c.langs.includes(v)};
+const mtHas={help:(c,v)=>v==='therapy'?!!c.allied:!c.allied,style:(c,v)=>!!c.style[v],pref:(c,v)=>!!c.pref[v],lang:(c,v)=>c.langs.includes(v)};
 const MT_FITS={who:c=>c.ages.includes(mt.a.who),area:c=>!mtSet(mt.a.area)||!!c.fit[mt.a.area],aspect:c=>!mtSet(mt.a.aspect)||!!c.asp[mt.a.aspect],
- help:c=>!mtSet(mt.a.help)||mtHas.help(c,mt.a.help),need:c=>!mtSet(mt.a.need)||mtHas.need(c,mt.a.need),pref:c=>!mtSet(mt.a.pref)||mtHas.pref(c,mt.a.pref),lang:c=>!mtSet(mt.a.lang)||mtHas.lang(c,mt.a.lang)};
+ help:c=>!mtSet(mt.a.help)||mtHas.help(c,mt.a.help),style:c=>!mtSet(mt.a.style)||mtHas.style(c,mt.a.style),pref:c=>!mtSet(mt.a.pref)||mtHas.pref(c,mt.a.pref),lang:c=>!mtSet(mt.a.lang)||mtHas.lang(c,mt.a.lang)};
 function mtPool(upto){const stop=upto?MT_ORDER.indexOf(upto):MT_ORDER.length;
   return TEAM.filter(c=>{for(let i=0;i<stop;i++){const q=MT_ORDER[i];if(mt.a[q]!==undefined&&MT_FITS[q]&&!MT_FITS[q](c))return false;}return true;});}
 function mtOptions(q){
   if(q==='who')return MT_WHO;
   if(q==='area')return MT_AREAS.map(a=>({v:a.key,label:a.label,sub:a.sub,chip:a.chip}));
   if(q==='aspect'){const A=mtArea(mt.a.area);return (A&&A.aspects?A.aspects.map(([k,l])=>({v:A.key+':'+k,label:l,chip:l})):[]).concat([{v:'any',label:'Something else',chip:''}]);}
-  if(q==='help')return MT_HELP;if(q==='need')return MT_NEED;if(q==='pref')return MT_PREF;
+  if(q==='help')return MT_HELP;if(q==='style')return MT_STYLE;if(q==='pref')return MT_PREF;
   if(q==='lang')return [{v:'any',label:'English is fine',chip:''}].concat(MT_LANGS.map(l=>({v:l,label:l,chip:'Speaks '+l})));
   return [{v:'any',label:'Anywhere',sub:'Any of the clinic’s rooms',chip:'Any rooms'}].concat(CLINIC.rooms.map(r=>({v:r,label:r,chip:'Near '+r})));
 }
@@ -1300,7 +1302,6 @@ function mtAvailable(q){const p=mtPool(q);
     if(q==='area'){const A=mtArea(v);return (!A.only||A.only.includes(mt.a.who))&&p.some(c=>c.fit[v]);}
     if(q==='aspect')return p.some(c=>c.asp[v]);
     /* The later layers are offered only when they would tell people apart: some fit and some do not. */
-    if(q==='need'&&o.area!==mt.a.area)return false;
     const n=p.filter(c=>mtHas[q](c,v)).length;return n>0&&n<p.length;});}
 /* A question with nothing to choose between is answered for the visitor and skipped. */
 function mtSettle(q){
@@ -1329,7 +1330,7 @@ function mtResults(){
   const people=TEAM.filter(MT_FITS.who);
   /* Narrow by each answer in turn; an answer that would leave nobody is set aside, and the page says so. */
   const narrow=(arr,fn,msg)=>{const b=arr.filter(fn);if(b.length||!arr.length)return b;note=note||msg;return arr;};
-  let picked=narrow(people,MT_FITS.area,MT_W.noneExact);picked=narrow(picked,MT_FITS.aspect,MT_W.noneExact);picked=narrow(picked,MT_FITS.help,MT_W.noneExact);picked=narrow(picked,MT_FITS.need,MT_W.noneExact);picked=narrow(picked,MT_FITS.pref,MT_W.noneExact);picked=narrow(picked,MT_FITS.lang,MT_W.noneLang);
+  let picked=narrow(people,MT_FITS.area,MT_W.noneExact);picked=narrow(picked,MT_FITS.aspect,MT_W.noneExact);picked=narrow(picked,MT_FITS.help,MT_W.noneExact);picked=narrow(picked,MT_FITS.style,MT_W.noneExact);picked=narrow(picked,MT_FITS.pref,MT_W.noneExact);picked=narrow(picked,MT_FITS.lang,MT_W.noneLang);
   const score=c=>mtSet(A.aspect)&&c.asp[A.aspect]?2:(mtSet(A.area)&&c.fit[A.area]?Math.min(c.fit[A.area][0],mtSet(A.aspect)?1:2):0);
   /* Fit first; at equal fit a doctor leads a therapist (ADHDme: for a child a paediatrician leads), then the family's place, then the day's order. */
   const doc=c=>c.allied?0:1,order=(x,y)=>(y.k-x.k)||(doc(y.c)-doc(x.c))||(mtLoc(y.c)-mtLoc(x.c))||(x.c.d-y.c.d);
@@ -1356,7 +1357,7 @@ function mtWhy(p){const c=p.c,A=mt.a,out=[];
   if(p.paed||(p.k===0&&c.general))out.push(MT_W.paedWhy);
   if(mtSet(A.aspect)&&c.asp[A.aspect])out.push(c.asp[A.aspect]);
   else if(mtSet(A.area)&&c.fit[A.area])out.push(c.fit[A.area][1]);
-  if(mtSet(A.need)&&c.tests[A.need])out.push(c.tests[A.need]);
+  if(mtSet(A.style)&&c.style[A.style])out.push(c.style[A.style]);
   if(mtSet(A.pref)&&c.pref[A.pref])out.push(c.pref[A.pref]);
   if(mtSet(A.lang)&&c.langs.includes(A.lang))out.push('Speaks '+A.lang);
   if(mtSet(A.where)&&c.rooms.includes(A.where))out.push('Consults '+mtAt(A.where));
@@ -1370,7 +1371,7 @@ const mtFace=(c,i)=>MT_PHOTOS.includes(c.id)?`<img class="mt-ava mt-pic" src="im
 const mtAbout=c=>`<details class="mt-about"><summary>About ${esc(c.name)}</summary>
   ${c.bio?`<p>${esc(c.bio)}</p>`:'<p>A fuller profile is on its way.</p>'}
   <ul>${c.quals?`<li>${esc(c.quals)}</li>`:''}<li>${c.rooms.length?'Consults '+esc(mtRooms(c)):'Consults at '+esc(CLINIC.name)}</li>${c.days?`<li>Works ${esc(c.days)}</li>`:''}${(c.langs||[]).length?`<li>Also speaks ${esc(c.langs.join(' and '))}</li>`:''}${c.own?'<li>Appointments are booked through this clinician’s own rooms</li>':''}</ul>
-  ${c.bio?'<p class="foot">From the clinician’s page on the clinic’s website.</p>':''}</details>`;
+  <p><a href="#team/${c.id}">Full profile</a></p></details>`;
 const mtPick=c=>{const on=mt.chosen.includes(c.id);return `<button type="button" class="mt-pick${on?' on':''}" data-mt="pick" data-id="${c.id}" aria-pressed="${on}">${on?'Chosen ✓':'Choose'}</button>`;};
 function mtCard(p,i){const c=p.c,why=mtWhy(p),tag=mtTag(p);
   return `<li class="mt-card${mt.chosen.includes(c.id)?' picked':''}"><div class="mt-rank"><span class="mt-n">${i+1}</span>${mtFace(c,i)}</div>
@@ -1432,36 +1433,85 @@ function clCard(c,i,adult){const chips=[];
   if(c.days)chips.push(c.days);
   Object.keys(c.tests||{}).forEach(t=>{const o=MT_NEED.find(x=>x.v===t);if(o)chips.push(t==='eeg'?'EEG':t==='echo'?'Heart ultrasound':t==='ados'?'Autism assessment':'Gastroscopy');});
   const on=mt.chosen.includes(c.id);
-  return `<li class="cl-card${on?' picked':''}"><div class="cl-photo">${MT_PHOTOS.includes(c.id)?`<img src="img/team-${c.id}.jpg" alt="" width="400" height="400" loading="lazy" decoding="async">`:`<span aria-hidden="true" style="--s:var(--${TINT[i%5]}-soft)">${mtInit(c)}</span>`}</div>
-    <h3>${esc(c.name)}</h3><p class="cl-role">${esc(c.role)}</p>
+  return `<li class="cl-card${on?' picked':''}"><a class="cl-photo" href="#team/${c.id}" tabindex="-1" aria-hidden="true">${MT_PHOTOS.includes(c.id)?`<img src="img/team-${c.id}.jpg" alt="" width="400" height="400" loading="lazy" decoding="async">`:`<span style="--s:var(--${TINT[i%5]}-soft)">${mtInit(c)}</span>`}</a>
+    <h3><a href="#team/${c.id}">${esc(c.name)}</a></h3><p class="cl-role">${esc(c.role)}</p>
     ${chips.length?`<p class="cl-chips">${chips.map(x=>`<span>${esc(x)}</span>`).join('')}</p>`:''}
     ${c.bio?`<p class="cl-bio">${esc(c.bio)}</p>`:''}
-    <div class="cl-foot"><button type="button" class="cl-more" data-mt="profile" data-id="${c.id}" aria-haspopup="dialog">Full bio</button>${adult?'':mtPick(c)}</div></li>`;}
+    <div class="cl-foot"><a class="btn cl-more" href="#team/${c.id}">Full bio</a>${adult?'':mtPick(c)}</div></li>`;}
 const clChips=c=>{const chips=[];
   if(c.ages&&c.ages.length<4)chips.push(c.id==='leith-stewart'?'Ages 2 to 12':'Children and teenagers');
   if(c.rooms&&c.rooms.length)chips.push(c.rooms.join(' · '));
   (c.langs||[]).forEach(l=>chips.push('Speaks '+l));
   if(c.days)chips.push(c.days);return chips;};
-/* The full profile, opened from a card. Everything in it is already on the clinician's own page; nothing is added. */
-function clProfile(){
-  const c=TEAM.find(x=>x.id===mt.open)||CL_ADULT.find(x=>x.id===mt.open);if(!c)return '';
-  const adult=!TEAM.includes(c),uniq=a=>a.filter((x,i)=>x&&a.indexOf(x)===i);
-  const areas=adult?[]:uniq(Object.values(c.fit).map(x=>x[1]).concat(Object.values(c.asp))).filter(x=>x.toLowerCase()!==c.role.toLowerCase()).slice(0,9);
-  const know=adult?['For young people moving from children’s care to adult care']:uniq(Object.values(c.pref||{}).concat(Object.values(c.tests||{})));
-  if(c.rooms&&c.rooms.length)know.push('Consults '+mtRooms(c));else know.push('Consults at '+CLINIC.name);
+/* Fuller profiles (2 Dec 2026), one page per clinician. Written in our own words from each clinician's page on the clinic's website:
+   every fact here is on that page, and nothing is added. A clinician without an entry shows their title and "A fuller profile is on its way". */
+const CL_BIO={
+ 'harry-singh':{about:['Dr Harry Singh is qualified in both paediatric neurology and general paediatrics. He sees children with a broad range of neurological conditions and has a particular interest in epilepsy.','He is passionate about giving children the best care and has set up paediatric neurology services in Queensland, New South Wales and India.'],
+  training:['Medical degree from Northern India','General paediatric and paediatric neurology training in England, New Zealand and Australia'],
+  roles:['Associate Professor and paediatric academic lead at Bond University Medical School','Sits on a regional examination panel for the Royal College of Physicians','Set up private paediatric EEG services at the Wesley Hospital in Brisbane, in Lismore and on the Gold Coast','Does charity work in the Himalayan belt of Northern India for children with profound neurodisability, and supports local paediatricians with regular visits']},
+ 'yeeshu-singh-sudan':{about:['Dr Sudan is a consultant paediatric neurologist with extensive experience across neurological disorders, and a keen interest in the full range of epileptic disorders.','He takes a holistic, patient-centred approach. Parents are part of the decision at every step of their child’s care.'],
+  interests:['Epilepsy','Headache','Neuromuscular diseases','Movement disorders','Behavioural neurology'],
+  training:['General paediatrics training and degree in India','Fellowship in paediatric neurology from the Amrita Institute of Medical Sciences, Kochi','EEG and electrophysiology training at Cleveland Clinic in the USA, and certified to read EEGs','Has worked at Queensland Children’s Hospital since 2018'],
+  roles:['Was a research fellow at the Centre for Children’s Health Research in Brisbane','Research has covered cannabidiol, autism spectrum disorder and drug-refractory epilepsy','Has written research papers and chapters in paediatric neurology books','Member of the International Child Neurology Association, the Australia New Zealand Child Neurology Society and the Australian Epilepsy Society']},
+ 'david-coman':{about:['Prof. David Coman is a general paediatrician with sub-specialty training in metabolic medicine. He is the Medical Director of Paediatrics at the Wesley Hospital.','His research aims to find new diseases and to improve testing and treatment for children with inherited genetic disorders.'],
+  training:['Graduated from the University of Queensland in 1995','Training posts in Brisbane, Rockhampton, Melbourne, the United Kingdom and Ireland, across general paediatrics, neonatology, clinical genetics and metabolic medicine','Completed general paediatric training in 2005 and sub-specialty training in 2006','Master of Philosophy from the University of Queensland in 2007'],
+  roles:['Academic lead for paediatrics at the Uniting Care Clinical School','Academic appointments at the University of Queensland, Griffith University and Bond University','Board member of Rare Voices Australia','Serves on national committees for rare disease and reproductive technology','Runs charity outreach clinics to Helena Goldie Hospital in the Solomon Islands'],
+  personal:'Away from work he enjoys time with his family, watching sport and reading comics.'},
+ 'amol-moray':{about:['Dr Amol Moray is a paediatric and fetal cardiologist. He looks after children of all ages with heart problems, from newborn babies to late adolescence, and unborn babies too.','He helps families understand and manage their child’s heart condition, and works closely with the child’s GP and paediatrician.'],
+  visit:['A heart ultrasound (echo), which he does himself','An ECG','A consultation','For some children, a Holter monitor, an event monitor or an exercise test'],
+  interests:['Heart conditions a child is born with, and ones that develop later','Heart rhythm problems','Fragile newborns and infants with critical heart disease','Babies born very early, and high blood pressure in the lungs later on','Heart ultrasound, cardiac MRI and fetal cardiology'],
+  training:['Advanced cardiology training at major children’s heart centres in Brisbane, Sydney and Canada','Part of his training was at Narayana Health in India','Sub-specialty fellowships in Canada','Trained and later worked as a staff specialist at Queensland Children’s Hospital','General paediatric training in Sydney and India'],
+  where:['Sees children at the Southport rooms on the Gold Coast','Sees unborn babies at his own rooms in Spring Hill, Brisbane']},
+ 'ravi-tankala':{about:['Dr Ravi Tankala is a general paediatrician who cares for children from birth through adolescence. He supports their health, development, behaviour and learning.','He believes children are not simply small adults, and that their care needs its own approach. As a paediatrician and a father, he understands what worries parents and works in a compassionate, family-centred way.'],
+  interests:['Developmental conditions, including autism, ADHD and learning difficulties','Complex medical and neurological conditions, such as cerebral palsy and epilepsy','Breathing and allergy, including asthma and long-term breathing conditions','Newborn care','Paediatric nuclear medicine'],
+  training:['Medical degree in India','Diploma in Child Health, University of Sydney','Member of the Royal College of Paediatrics and Child Health (UK)','Fellow of the Royal Australasian College of Physicians','Specialist training in neonatology and paediatrics in Birmingham, UK','Three years of dedicated experience in neonatology'],
+  roles:['Has worked at Sydney Children’s Hospital, The Royal Children’s Hospital, The Prince Charles Hospital, Royal Brisbane and Women’s Hospital and Townsville University Hospital']},
+ 'sameer-dal':{about:['Dr Sameer Dal is a paediatric neurologist and epileptologist who focuses on neurological and epileptic disorders. He works at Queensland Children’s Hospital in Brisbane.'],
+  interests:['Genetic epilepsy','Epilepsy that is hard to control with medicine','Movement disorders','Epilepsy surgery'],
+  training:['General paediatrics training in India','Paediatric neurology training at The Royal Children’s Hospital in Melbourne, the children’s hospital at Westmead in Sydney and John Hunter Children’s Hospital in Newcastle','Two specialist epilepsy fellowships'],
+  roles:['Awarded a clinical fellowship by the Epilepsy Society of Australia in 2023','Was a research fellow at a children’s research institute in Melbourne','Has contributed research papers and chapters in paediatric neurology books','Member of Australian and international child neurology and epilepsy societies']},
+ 'upasana-kapoor':{about:['Dr Upasana Kapoor is a paediatrician with over 15 years’ experience caring for children from newborns to adolescents.','She aims to give thorough, high-level care and to teach parents and guardians along the way, so the whole family is part of it.'],
+  interests:['Child behaviour and development','Asthma','Newborn care','General paediatrics'],
+  training:['Many years of training and research in India and Australia','Extra training in paediatric psychiatry in Melbourne']},
+ 'rishi-bolia':{about:['Dr Rishi Bolia is a paediatric gastroenterologist with over a decade of experience. He looks after all aspects of children’s gut and liver health.','He offers flexible new and review appointments with short wait times.'],
+  interests:['Constipation','Reflux','Tummy pain','Coeliac disease','Inflammatory bowel disease','Nutrition','Eosinophilic oesophagitis','Liver disease'],
+  training:['Trained at Queensland Children’s Hospital, The Royal Children’s Hospital in Melbourne and the All India Institute of Medical Sciences in New Delhi','Fellow of the Royal Australasian College of Physicians','Accredited to perform gastroscopy and colonoscopy in children'],
+  roles:['An active researcher with over 100 publications in medical journals and textbooks']},
+ 'leith-stewart':{about:['Leith Stewart is an occupational therapist with over two decades of experience working with children. She works across Brisbane and the Gold Coast, and has also practised in Newcastle, the UK and Hong Kong.','She works with paediatricians, parents, caregivers and teachers to understand a child’s strengths and needs, and builds practical therapy plans that carry into everyday life.'],
+  interests:['Children aged 2 to 12','Developmental delay','Autism','ADHD','Motor planning difficulties','Sensory processing','Play and attachment','Helping autistic girls build confidence, movement and social skills'],
+  extra:['Autism assessments (ADOS-2)','Sensory integration (SIPT trained)','DIR Floortime','SOS Feeding Therapy','Integrated Listening System','Child and adolescent nutrition','Play therapy'],
+  roles:['Advanced clinical roles in Queensland Health’s Child Development Service','University teaching associate'],
+  personal:'Away from work she enjoys the beach, reading, podcasts, netball and tennis, and cheering her daughter on at football and netball.'},
+ 'meng-tan':{about:['Dr Meng Tan is an adult neurologist and epileptologist. His clinical and research interests are epilepsy and autoimmune neurology.','He sees young people as they move from children’s care to adult care.'],
+  training:['Graduated from the University of Queensland Medical School in 1997','Neurology training in Brisbane','Four years at the Mayo Clinic, then eight years in Melbourne','Returned to Queensland in 2017 as Director of Neurology for Gold Coast Health'],
+  roles:['Works in medical education and clinical leadership','Holds roles in medicines regulation and governance','Volunteers as an examiner for the Royal Australasian College of Physicians']}};
+const CL_ALL=()=>TEAM.concat(CL_ADULT);
+function profilePage(id){
+  const c=CL_ALL().find(x=>x.id===id);if(!c)return teamPage();
+  const adult=!TEAM.includes(c),B=CL_BIO[id]||{},chips=clChips(c);if(adult)chips.unshift('Adult care');
+  const know=[];
+  if(B.where)B.where.forEach(x=>know.push(x));else if(c.rooms&&c.rooms.length)know.push('Consults '+mtRooms(c));else know.push('Consults at '+CLINIC.name);
   if(c.days)know.push('Works '+c.days);
-  if((c.langs||[]).length)know.push('Also speaks '+c.langs.join(' and '));
+  if((c.langs||[]).length)know.push('Speaks English, '+c.langs.join(' and '));
   if(c.own)know.push('Appointments are booked through this clinician’s own rooms');
-  const chips=clChips(c);
-  return `<div class="cl-modal" data-mt="profile-close"><section class="cl-prof" role="dialog" aria-modal="true" aria-labelledby="cl-prof-h">
-    <button type="button" class="cl-x" data-mt="profile-close" aria-label="Close">×</button>
-    <div class="cl-prof-top"><div class="cl-photo">${MT_PHOTOS.includes(c.id)?`<img src="img/team-${c.id}.jpg" alt="" width="400" height="400">`:`<span aria-hidden="true">${mtInit(c)}</span>`}</div>
-     <div><h2 id="cl-prof-h" tabindex="-1">${esc(c.name)}</h2><p class="cl-role">${esc(c.role)}</p>${c.quals?`<p class="sub">${esc(c.quals)}</p>`:''}${chips.length?`<p class="cl-chips">${chips.map(x=>`<span>${esc(x)}</span>`).join('')}</p>`:''}</div></div>
-    <h3>About</h3><p>${c.bio?esc(c.bio):'A fuller profile is on its way.'}</p>
-    ${areas.length?`<h3>Areas of interest</h3><ul>${areas.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-    <h3>Good to know</h3><ul>${know.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-    ${c.bio?'<p class="foot">From the clinician’s page on the clinic’s website.</p>':''}
-    <div class="cl-prof-acts">${adult?'':mtPick(c)}<button type="button" data-mt="profile-close">Close</button></div></section></div>`;}
+  know.push('A GP referral is needed before a first visit with a doctor');
+  const sec=(h,items)=>items&&items.length?`<section class="pf-sec"><h2>${h}</h2><ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:'';
+  const g=(c.groups||[])[0],G=CL_GROUPS.find(x=>x.key===g),mates=g?TEAM.filter(x=>x.id!==c.id&&x.groups.includes(g)).slice(0,4):[];
+  return `<section class="dash pf"><div class="wrap">
+   <a class="pf-back" href="#our-team">← Our team</a>
+   <div class="pf-top"><div class="cl-photo">${MT_PHOTOS.includes(c.id)?`<img src="img/team-${c.id}.jpg" alt="Portrait of ${esc(c.name)}" width="400" height="400">`:`<span aria-hidden="true">${mtInit(c)}</span>`}</div>
+    <div class="pf-head"><h1>${esc(c.name)}</h1><p class="pf-role">${esc(c.role)}</p>${c.quals?`<p class="sub">${esc(c.quals)}</p>`:''}
+     ${chips.length?`<p class="cl-chips">${chips.map(x=>`<span>${esc(x)}</span>`).join('')}</p>`:''}
+     <div class="cta-row">${adult?'':mtPick(c)}<a class="btn cta" href="#home">Find a paediatrician</a></div></div></div>
+   <div class="pf-body">
+    <section class="pf-sec pf-about"><h2>About</h2>${B.about?B.about.map(x=>`<p>${esc(x)}</p>`).join(''):'<p>A fuller profile is on its way.</p>'}${B.personal?`<p>${esc(B.personal)}</p>`:''}</section>
+    ${sec('What a visit includes',B.visit)}${sec('Areas of interest',B.interests)}${sec('Extra training',B.extra)}${sec('Training and background',B.training)}${sec('Teaching, research and other roles',B.roles)}${sec('Good to know',know)}
+   </div>
+   ${B.about?'<p class="foot">From the clinician’s own page on the clinic’s website.</p>':''}
+   ${mates.length?`<section class="pf-more"><h2>Also in ${esc(G.label.toLowerCase())}</h2><ul class="mt-rows">${mates.map((x,i)=>`<li class="mt-row">${mtFace(x,i)}<div class="mt-main"><h3><a href="#team/${x.id}">${esc(x.name)}</a></h3><p class="sub">${esc(x.role)}</p></div></li>`).join('')}</ul></section>`:''}
+   ${mt.req&&mt.chosen.length?mtRequest():''}
+  </div></section>${mtDock()}`;
+}
 function teamPage(){
   const g=CL_GROUPS.some(x=>x.key===mt.group)?mt.group:'all',G=CL_GROUPS.find(x=>x.key===g);
   const people=g==='all'?TEAM:TEAM.filter(c=>c.groups.includes(g)),count=k=>k==='tests'?CL_TESTS.length:k==='adult'?CL_ADULT.length:TEAM.filter(c=>c.groups.includes(k)).length;
@@ -1475,7 +1525,7 @@ function teamPage(){
    ${g==='all'?`<div class="cl-head"><h2>Tests</h2><p class="sub">Brain and heart tests</p></div>${tests}<div class="cl-head"><h2>Moving to adult care</h2><p class="sub">Transition clinic</p></div>${adult}`:''}
    ${mt.req&&mt.chosen.length?mtRequest():''}
    <div class="cl-cta"><h2>Not sure who to see?</h2><p class="sub">Answer a few questions and we’ll show who fits.</p><a class="btn primary cta" href="#home">Find a paediatrician ${ARROW}</a></div>
-  </div></section>${mtDock()}${clProfile()}`;
+  </div></section>${mtDock()}`;
 }
 /* Learn (1 Dec 2026): guides written by the PaedsMe team. Practical steps only: how to get seen, what to bring, what things cost.
    Nothing here says what a symptom is or what to do about one. Health content needs a paediatrician to write and sign it first. */
@@ -1495,14 +1545,8 @@ function teamLearn(){
    <div class="cta-row"><a class="btn primary cta" href="#home">Find a paediatrician ${ARROW}</a></div>
   </div></section>`;
 }
-const clSync=()=>{document.body.classList.toggle('cl-open',!!mt.open);};
-function clClose(){if(!mt.open)return;const id=mt.open;mt.open=null;const y=window.pageYOffset;render();clSync();window.scrollTo(0,y);const back=document.querySelector('[data-mt="profile"][data-id="'+id+'"]');if(back)back.focus({preventScroll:true});}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mt.open)clClose();});
-window.addEventListener('hashchange',()=>{mt.open=null;clSync();});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-mt]');if(!b)return;const a=b.dataset.mt;let to=null;
-  if(a==='profile'){mt.open=b.dataset.id;const y=window.pageYOffset;render();clSync();window.scrollTo(0,y);const h=document.getElementById('cl-prof-h');if(h)h.focus({preventScroll:true});return;}
-  if(a==='profile-close'){if(b.classList.contains('cl-modal')&&e.target!==b)return;clClose();return;}
   if(a==='answer'){mtAnswer(b.dataset.q,b.dataset.v);to=mtScreen()==='results'?'mt-res-h':'mt-h';}
   else if(a==='back'){mtBack();to='mt-h';}
   else if(a==='edit'){if(MT_ORDER.includes(b.dataset.q)){mt.edit=b.dataset.q;mt.req=false;to='mt-h';}}
@@ -1531,11 +1575,13 @@ function paintHero(){const v=view(),b=document.querySelector('#view .band');if(!
 function loadHeroes(){Object.keys(HERO).forEach(k=>{const im=new Image();im.onload=()=>{heroOk[k]=true;paintHero();};im.src=HERO[k];});}
 /* From 1 Dec 2026 the site is two pages: the matching page and Learn. Every earlier page is parked; ?parked=1 brings them back (the one box is at #box, the earlier Learn at #learn-old). */
 const VIEWS=PARKED_ON?{home:matchHome,'our-team':teamPage,learn:teamLearn,box:home,'learn-old':learnView,timeline:timelineView,talk:talkView,track:trackView,urgent:urgentView,'find-care':findCare,'adhd-care':careModel,'get-app':getApp,team:teamView,family,'gp-referral':gpView,diagnostics:hub,clinic}:{home:matchHome,'our-team':teamPage,learn:teamLearn};
+TEAM.concat(CL_ADULT).forEach(c=>{VIEWS['team/'+c.id]=()=>profilePage(c.id);});
 function render(){
   const v=VIEWS[location.hash.slice(1)]?location.hash.slice(1):'home';
   document.querySelectorAll('.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v){a.setAttribute('aria-current','page');const n=a.parentElement;if(n&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2;}else a.removeAttribute('aria-current');});
   if(!state.quick&&pending)pickMedia(null);
-  const root=document.getElementById('view');document.body.dataset.view=v;root.classList.toggle('enter',render.last!==v);render.last=v;
+  if(v.indexOf('team/')===0){const t=document.querySelector('.tabs a[href="#our-team"]');if(t)t.setAttribute('aria-current','page');}
+  const root=document.getElementById('view');document.body.dataset.view=v.indexOf('team/')===0?'clinician':v;root.classList.toggle('enter',render.last!==v);render.last=v;
   root.innerHTML=VIEWS[v]();
   const fam=v==='family';
   syncFab();paintHero();saveLocal();
