@@ -1215,6 +1215,25 @@ const MT_MORE={
  'leith-stewart':{tests:{ados:'Autism Diagnostic Observation Schedule (ADOS-2) assessments'},pref:{parents:'Works closely with parents, caregivers and teachers',teach:'A university teaching associate',years:'Over two decades with children'}}};
 TEAM.forEach(c=>{const m=MT_MORE[c.id]||{};c.tests=m.tests||{};c.pref=m.pref||{};Object.assign(c.asp,m.asp||{});});
 /* Under 18s only (the founder, 1 Dec 2026). The photos are AI-made and show no real people. */
+/* Onboarded clinicians from the founder's list (1 Dec 2026). Only a name and a title are known, so nothing else is claimed. */
+[['shilpa-marathe','Dr Shilpa Marathe','Paediatric Cardiologist',{heart:[2,'Paediatric cardiologist']},{}],
+ ['rohan-malik','Dr Rohan Malik','Paediatric Gastroenterologist',{tummy:[2,'Paediatric gastroenterologist']},{'tummy:constipation':1,'tummy:reflux':1,'tummy:pain':1,'tummy:coeliac':1,'tummy:ibd':1}],
+ ['irene-skiathitis','Dr Irene Skiathitis','General Paediatrician',{general:[2,'General paediatrician']},{}],
+ ['harini-sundaraman','Dr Harini Sundaraman','Child and Adolescent Psychiatrist',{mind:[2,'Child and adolescent psychiatrist']},{}],
+ ['helen-buntain','Dr Helen Buntain','Paediatric Respiratory Physician',{breathing:[2,'Paediatric respiratory physician']},{'breathing:asthma':1,'breathing:long':1}]
+].forEach(([id,name,role,fit,asp])=>{const why=Object.values(fit)[0][1];Object.keys(asp).forEach(k=>{asp[k]=why;});
+  TEAM.push({id,name,role,quals:'',general:id==='irene-skiathitis',ages:id==='harini-sundaraman'?['child','teen']:['baby','toddler','child','teen'],rooms:[],langs:[],bio:'',fit,asp,tests:{},pref:{}});});
+/* For now every list leads with one clinician, at the founder's request: he covers general paediatrics and neurology. */
+const MT_PIN='harry-singh';
+/* The groups on the Our team page, in parents' words, with the specialty's own name beside each. A clinician can sit in more than one. */
+const CL_GROUPS=[{key:'general',label:'General paediatrics',sub:'Everyday health and growth'},{key:'dev',label:'Development and behaviour',sub:'Developmental paediatrics'},{key:'neuro',label:'Brain and nerves',sub:'Neurology'},{key:'heart',label:'Heart',sub:'Cardiology'},{key:'tummy',label:'Tummy and bowel',sub:'Gastroenterology'},{key:'breathing',label:'Breathing and lungs',sub:'Respiratory medicine'},{key:'mind',label:'Feelings and mental health',sub:'Child and adolescent psychiatry'},{key:'genetic',label:'Genetics and metabolism',sub:'Genetic and metabolic medicine'},{key:'therapy',label:'Occupational therapy',sub:'Everyday skills, movement and play'},{key:'tests',label:'Tests',sub:'Brain and heart tests'},{key:'adult',label:'Moving to adult care',sub:'Transition clinic'}];
+const CL_OF={'harry-singh':['general','neuro'],'yeeshu-singh-sudan':['neuro'],'sameer-dal':['neuro'],'randal-moldrich':['general','neuro'],'shilpa-marathe':['heart'],'amol-moray':['heart'],'rishi-bolia':['tummy'],'rohan-malik':['tummy'],'imali-yapa-kulatunga':['dev','general'],'ravi-tankala':['general'],'upasana-kapoor':['general'],'irene-skiathitis':['general'],'harini-sundaraman':['mind'],'david-coman':['genetic'],'helen-buntain':['breathing'],'leith-stewart':['therapy']};
+TEAM.forEach(c=>{c.groups=CL_OF[c.id]||[];});
+/* Tests the service runs (from the founder, 1 Dec 2026). One plain line each; nothing here says who needs one. */
+const CL_TESTS=[{t:'EEG',s:'Brain',d:'Records the brain’s electrical activity through small sensors on the scalp. For children and adults.'},{t:'EEG at home',s:'Brain',d:'An EEG worn at home over a longer time. Also called an ambulatory EEG.'},{t:'Echo',s:'Heart',d:'An ultrasound of the heart.'},{t:'Holter monitor',s:'Heart',d:'A small recorder worn for a day or more that tracks the heartbeat.'}];
+/* Adult care is not part of the matching, which is for under 18s. The transition clinic is listed on Our team only. */
+const CL_ADULT=[{id:'meng-tan',name:'Dr Meng Tan',role:'Adult Neurologist & Epileptologist',quals:'MBBS BSc FRACP MClinEd',rooms:[],langs:[],
+  bio:'Finished his neurology training in Brisbane, then spent four years at the Mayo Clinic and eight in Melbourne. Returned to Queensland in 2017 as Director of Neurology for Gold Coast Health.'}];
 const MT_WHO=[{v:'baby',label:'A baby',sub:'Under 1',chip:'For a baby',photo:'img/who-baby.jpg'},{v:'toddler',label:'A toddler',sub:'1 to 3',chip:'For a toddler',photo:'img/who-toddler.jpg'},{v:'child',label:'A child',sub:'4 to 12',chip:'For a child',photo:'img/who-child.jpg'},{v:'teen',label:'A teenager',sub:'13 to 17',chip:'For a teenager',photo:'img/who-teen.jpg'}];
 const MT_HELP=[{v:'doctor',label:'A doctor',sub:'Paediatricians and specialists',chip:'A doctor'},{v:'therapy',label:'A therapist',sub:'Occupational therapy',chip:'A therapist'},{v:'any',label:'Not sure',chip:''}];
 /* A test is offered only under the concern it belongs to. */
@@ -1230,6 +1249,7 @@ const MT_AREAS=[
  {key:'breathing',label:'Breathing, asthma or allergy',chip:'Breathing, asthma or allergy',aspects:[['asthma','Asthma'],['allergy','Allergy'],['long','Long-term breathing problems']]},
  {key:'newborn',label:'A newborn baby',chip:'A newborn baby',only:['baby']},
  {key:'skills',label:'Everyday skills, coordination or sensory needs',chip:'Everyday skills',aspects:[['motor','Movement and coordination'],['sensory','Sensory needs'],['play','Play and getting along']]},
+ {key:'mind',label:'Feelings, worries or mood',chip:'Feelings, worries or mood'},
  {key:'genetic',label:'A genetic or metabolic condition',chip:'Genetic or metabolic'}];
 const MT_ORDER=['who','area','aspect','help','need','pref','lang','where'];
 const MT_TITLE={who:'Who is it for?',area:'What is it about?',aspect:'Which part of it?',help:'What kind of help?',need:'Do you need a test or assessment?',pref:'What matters most to you?',lang:'Preferred language?',where:'Where would you like to be seen?'};
@@ -1313,6 +1333,9 @@ function mtResults(){
   {const at=list.findIndex(p=>p.c.general);
     if(at<0){const g=people.filter(c=>c.general).sort((x,y)=>(gen(y)-gen(x))||(mtLoc(y)-mtLoc(x))||(x.d-y.d))[0];if(g)list.splice(Math.min(2,list.length),0,{c:g,k:0,paed:true});}
     else if(at>2)list.splice(2,0,Object.assign(list.splice(at,1)[0],{moved:true}));}
+  {const at=list.findIndex(p=>p.c.id===MT_PIN),pc=people.find(c=>c.id===MT_PIN);
+    if(at>0)list.unshift(list.splice(at,1)[0]);else if(at<0&&pc)list.unshift({c:pc,k:score(pc)});
+    if(list[0]&&list[0].c.id===MT_PIN)list[0].pin=true;}
   const inList=new Set(list.map(p=>p.c.id));
   return{top:list.slice(0,3),more:list.slice(3),others:people.filter(c=>!inList.has(c.id)).sort((x,y)=>x.d-y.d),note};
 }
@@ -1326,15 +1349,15 @@ function mtWhy(p){const c=p.c,A=mt.a,out=[];
   if(mtSet(A.where)&&c.rooms.includes(A.where))out.push('Consults '+mtAt(A.where));
   else if(c.rooms.length)out.push('Consults '+mtRooms(c));
   return out;}
-const mtTag=p=>p.paed?MT_W.paed:p.k>0?MT_W.fit[p.k]:p.extra?(p.c.general?MT_W.paed:MT_W.also):'';
+const mtTag=p=>p.paed?MT_W.paed:p.k>0?MT_W.fit[p.k]:(p.extra||p.pin)?(p.c.general?MT_W.paed:MT_W.also):'';
 const mtInit=c=>c.name.replace(/^(Dr|Prof\.)\s+/,'').split(/\s+/).map(w=>w[0]).filter((x,i,a)=>i===0||i===a.length-1).join('').toUpperCase();
 /* Portraits are the clinicians' own, from the clinic's website, used at the founder's request (1 Dec 2026). One without a portrait shows initials. */
-const MT_PHOTOS=['harry-singh','yeeshu-singh-sudan','david-coman','amol-moray','ravi-tankala','sameer-dal','upasana-kapoor','randal-moldrich','rishi-bolia','imali-yapa-kulatunga','leith-stewart'];
+const MT_PHOTOS=['meng-tan','harry-singh','yeeshu-singh-sudan','david-coman','amol-moray','ravi-tankala','sameer-dal','upasana-kapoor','randal-moldrich','rishi-bolia','imali-yapa-kulatunga','leith-stewart'];
 const mtFace=(c,i)=>MT_PHOTOS.includes(c.id)?`<img class="mt-ava mt-pic" src="img/team-${c.id}.jpg" alt="" width="400" height="400" loading="lazy" decoding="async">`:`<span class="mt-ava" aria-hidden="true" style="--s:var(--${TINT[(i||0)%5]}-soft)">${mtInit(c)}</span>`;
 const mtAbout=c=>`<details class="mt-about"><summary>About ${esc(c.name)}</summary>
-  ${c.bio?`<p>${esc(c.bio)}</p>`:'<p>The clinic has not published a profile for this clinician yet.</p>'}
-  <ul>${c.quals?`<li>${esc(c.quals)}</li>`:''}<li>${c.rooms.length?'Consults '+esc(mtRooms(c)):'Consults at '+esc(CLINIC.name)}</li>${c.days?`<li>Works ${esc(c.days)}</li>`:''}${c.langs.length?`<li>Also speaks ${esc(c.langs.join(' and '))}</li>`:''}${c.own?'<li>Appointments are booked through this clinician’s own rooms</li>':''}</ul>
-  <p class="foot">From the clinician’s page on the clinic’s website.</p></details>`;
+  ${c.bio?`<p>${esc(c.bio)}</p>`:'<p>A fuller profile is on its way.</p>'}
+  <ul>${c.quals?`<li>${esc(c.quals)}</li>`:''}<li>${c.rooms.length?'Consults '+esc(mtRooms(c)):'Consults at '+esc(CLINIC.name)}</li>${c.days?`<li>Works ${esc(c.days)}</li>`:''}${(c.langs||[]).length?`<li>Also speaks ${esc(c.langs.join(' and '))}</li>`:''}${c.own?'<li>Appointments are booked through this clinician’s own rooms</li>':''}</ul>
+  ${c.bio?'<p class="foot">From the clinician’s page on the clinic’s website.</p>':''}</details>`;
 const mtPick=c=>{const on=mt.chosen.includes(c.id);return `<button type="button" class="mt-pick${on?' on':''}" data-mt="pick" data-id="${c.id}" aria-pressed="${on}">${on?'Chosen ✓':'Choose'}</button>`;};
 function mtCard(p,i){const c=p.c,why=mtWhy(p),tag=mtTag(p);
   return `<li class="mt-card${mt.chosen.includes(c.id)?' picked':''}"><div class="mt-rank"><span class="mt-n">${i+1}</span>${mtFace(c,i)}</div>
@@ -1370,7 +1393,8 @@ function mtResultsView(){
     <p class="foot mt-rooms">${MT_W.rooms}</p>
     ${mt.req&&chosen?mtRequest():''}
    </div></section>
-   ${chosen&&!mt.req?`<div class="mt-dock" role="region" aria-label="Your shortlist"><span><b>${chosen}</b> chosen</span><button type="button" class="primary cta" data-mt="request">Request an appointment ${ARROW}</button></div>`:''}`;}
+   ${mtDock()}`;}
+const mtDock=()=>mt.chosen.length&&!mt.req?`<div class="mt-dock" role="region" aria-label="Your shortlist"><span><b>${mt.chosen.length}</b> chosen</span><button type="button" class="primary cta" data-mt="request">Request an appointment ${ARROW}</button></div>`:'';
 function matchHome(){
   const scr=mtScreen(),done=scr==='results';
   return `<section class="band band-c mt-band"><div class="wrap"><div class="band-text">
@@ -1382,10 +1406,38 @@ function matchHome(){
    ${done?mtResultsView():''}
    <section class="sec${done?' alt':''}"><div class="wrap">${secHead('How it works','Three steps to a first visit')}
     <ol class="mt-how"><li><b>Answer</b><span>Tell us who it’s for and what it’s about.</span></li><li><b>Choose</b><span>Pick up to three clinicians who fit.</span></li><li><b>Book</b><span>Your GP sends a referral and the clinic calls you.</span></li></ol></div></section>
-   <section class="sec${done?'':' alt'}" id="mt-team"><div class="wrap">${secHead('The team',TEAM.length+' clinicians, one place','Every clinician here has agreed to be listed.')}
-    <ul class="mt-grid">${TEAM.map((c,i)=>`<li>${mtFace(c,i)}<div><h3>${esc(c.name)}</h3><p class="sub">${esc(c.role)}</p>${mtAbout(c)}</div></li>`).join('')}</ul></div></section>
+   <section class="sec${done?'':' alt'}"><div class="wrap closer"><span class="kick">Our team</span><h2>${TEAM.length} clinicians, one place</h2><p>Paediatricians and specialists across nine areas of children’s health.</p>
+    <div class="cta-row center"><a class="btn primary cta" href="#our-team">Meet the team ${ARROW}</a></div></div></section>
    <section class="sec"><div class="wrap closer"><span class="kick">Learn</span><h2>Getting ready for a first visit?</h2><p>Short guides from our team on referrals, costs and what to bring.</p>
     <div class="cta-row center"><a class="btn primary cta" href="#learn">Read the guides ${ARROW}</a></div></div></section>`;
+}
+/* Our team (1 Dec 2026): every clinician, grouped by sub-specialty, laid out like The Network on ADHDme (a tab for each kind, a card for each person). */
+function clCard(c,i,adult){const chips=[];
+  if(c.ages&&c.ages.length<4)chips.push(c.id==='leith-stewart'?'Ages 2 to 12':'Children and teenagers');
+  if(c.rooms&&c.rooms.length)chips.push(c.rooms.join(' · '));
+  (c.langs||[]).forEach(l=>chips.push('Speaks '+l));
+  if(c.days)chips.push(c.days);
+  Object.keys(c.tests||{}).forEach(t=>{const o=MT_NEED.find(x=>x.v===t);if(o)chips.push(t==='eeg'?'EEG':t==='echo'?'Heart ultrasound':t==='ados'?'Autism assessment':'Gastroscopy');});
+  const on=mt.chosen.includes(c.id);
+  return `<li class="cl-card${on?' picked':''}"><div class="cl-photo">${MT_PHOTOS.includes(c.id)?`<img src="img/team-${c.id}.jpg" alt="" width="400" height="400" loading="lazy" decoding="async">`:`<span aria-hidden="true" style="--s:var(--${TINT[i%5]}-soft)">${mtInit(c)}</span>`}</div>
+    <h3>${esc(c.name)}</h3><p class="cl-role">${esc(c.role)}</p>
+    ${chips.length?`<p class="cl-chips">${chips.map(x=>`<span>${esc(x)}</span>`).join('')}</p>`:''}
+    ${c.bio?`<p class="cl-bio">${esc(c.bio)}</p>`:''}
+    <div class="cl-foot">${adult?'<span class="chip quiet">Adult care</span>':mtPick(c)}</div></li>`;}
+function teamPage(){
+  const g=CL_GROUPS.some(x=>x.key===mt.group)?mt.group:'all',G=CL_GROUPS.find(x=>x.key===g);
+  const people=g==='all'?TEAM:TEAM.filter(c=>c.groups.includes(g)),count=k=>k==='tests'?CL_TESTS.length:k==='adult'?CL_ADULT.length:TEAM.filter(c=>c.groups.includes(k)).length;
+  const tests=`<ul class="cl-tests">${CL_TESTS.map(t=>`<li><span class="chip quiet">${t.s}</span><h3>${t.t}</h3><p>${t.d}</p></li>`).join('')}</ul><p class="foot">Your doctor will tell you if a test is needed.</p>`;
+  const adult=`<p class="sub cl-lede">For young people moving from children’s care to adult care.</p><ul class="cl-grid">${CL_ADULT.map((c,i)=>clCard(c,i,true)).join('')}</ul>`;
+  return `<section class="band band-s"><div class="wrap"><div class="band-row"><div class="band-text"><span class="eyebrow">Our team</span><h1>Meet the team</h1><p class="lead">Tap an area to see who looks after it.</p></div></div></div>${sparks}</section>
+  <section class="dash cl"><div class="wrap">
+   <div class="cl-tabs" role="group" aria-label="Areas"><button type="button" data-mt="group" data-g="all" aria-pressed="${g==='all'}">Everyone <i>${TEAM.length}</i></button>${CL_GROUPS.map(x=>`<button type="button" data-mt="group" data-g="${x.key}" aria-pressed="${g===x.key}">${x.label} <i>${count(x.key)}</i></button>`).join('')}</div>
+   ${G?`<div class="cl-head"><h2 id="cl-h" tabindex="-1">${G.label}</h2><p class="sub">${G.sub}</p></div>`:`<div class="cl-head"><h2 id="cl-h" tabindex="-1">Everyone</h2><p class="sub">${TEAM.length} clinicians for babies, children and teenagers</p></div>`}
+   ${g==='tests'?tests:g==='adult'?adult:`<ul class="cl-grid">${people.map((c,i)=>clCard(c,i)).join('')}</ul>`}
+   ${g==='all'?`<div class="cl-head"><h2>Tests</h2><p class="sub">Brain and heart tests</p></div>${tests}<div class="cl-head"><h2>Moving to adult care</h2><p class="sub">Transition clinic</p></div>${adult}`:''}
+   ${mt.req&&mt.chosen.length?mtRequest():''}
+   <div class="cl-cta"><h2>Not sure who to see?</h2><p class="sub">Answer a few questions and we’ll show who fits.</p><a class="btn primary cta" href="#home">Find a paediatrician ${ARROW}</a></div>
+  </div></section>${mtDock()}`;
 }
 /* Learn (1 Dec 2026): guides written by the PaedsMe team. Practical steps only: how to get seen, what to bring, what things cost.
    Nothing here says what a symptom is or what to do about one. Health content needs a paediatrician to write and sign it first. */
@@ -1411,6 +1463,7 @@ document.addEventListener('click',e=>{
   else if(a==='back'){mtBack();to='mt-h';}
   else if(a==='edit'){if(MT_ORDER.includes(b.dataset.q)){mt.edit=b.dataset.q;mt.req=false;to='mt-h';}}
   else if(a==='restart'){mtRestart();to='mt-h';}
+  else if(a==='group'){mt.group=b.dataset.g;mt.req=false;}
   else if(a==='pick'){const id=b.dataset.id,at=mt.chosen.indexOf(id);
     if(at>=0)mt.chosen.splice(at,1);else if(mt.chosen.length>=MT_MAX){toast('You can choose up to three.');return;}else if(TEAM.some(c=>c.id===id))mt.chosen.push(id);
     if(!mt.chosen.length)mt.req=false;}
@@ -1425,7 +1478,7 @@ document.addEventListener('click',e=>{
   else window.scrollTo(0,y);
 });
 
-const HERO={home:'img/hero-home.jpg',talk:'img/hero-talk.jpg','find-care':'img/hero-find-care.jpg','adhd-care':'img/hero-adhd-care.jpg',learn:'img/hero-learn.jpg',urgent:'img/hero-urgent.jpg','get-app':'img/hero-get-app.jpg'};
+const HERO={home:'img/hero-home.jpg','our-team':'img/hero-find-care.jpg',talk:'img/hero-talk.jpg','find-care':'img/hero-find-care.jpg','adhd-care':'img/hero-adhd-care.jpg',learn:'img/hero-learn.jpg',urgent:'img/hero-urgent.jpg','get-app':'img/hero-get-app.jpg'};
 const heroOk={};
 function paintHero(){const v=view(),b=document.querySelector('#view .band');if(!b||!heroOk[v])return;
   /* A band with a form or a card on its right shows the photo as a picture under the words; the others carry it behind them. */
@@ -1433,7 +1486,7 @@ function paintHero(){const v=view(),b=document.querySelector('#view .band');if(!
   const host=inl?b.querySelector('.band-text'):null;if(host&&!host.querySelector('.hero-pic')){const im=document.createElement('img');im.className='hero-pic';im.alt='';im.src=HERO[v];host.appendChild(im);}}
 function loadHeroes(){Object.keys(HERO).forEach(k=>{const im=new Image();im.onload=()=>{heroOk[k]=true;paintHero();};im.src=HERO[k];});}
 /* From 1 Dec 2026 the site is two pages: the matching page and Learn. Every earlier page is parked; ?parked=1 brings them back (the one box is at #box, the earlier Learn at #learn-old). */
-const VIEWS=PARKED_ON?{home:matchHome,learn:teamLearn,box:home,'learn-old':learnView,timeline:timelineView,talk:talkView,track:trackView,urgent:urgentView,'find-care':findCare,'adhd-care':careModel,'get-app':getApp,team:teamView,family,'gp-referral':gpView,diagnostics:hub,clinic}:{home:matchHome,learn:teamLearn};
+const VIEWS=PARKED_ON?{home:matchHome,'our-team':teamPage,learn:teamLearn,box:home,'learn-old':learnView,timeline:timelineView,talk:talkView,track:trackView,urgent:urgentView,'find-care':findCare,'adhd-care':careModel,'get-app':getApp,team:teamView,family,'gp-referral':gpView,diagnostics:hub,clinic}:{home:matchHome,'our-team':teamPage,learn:teamLearn};
 function render(){
   const v=VIEWS[location.hash.slice(1)]?location.hash.slice(1):'home';
   document.querySelectorAll('.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v){a.setAttribute('aria-current','page');const n=a.parentElement;if(n&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2;}else a.removeAttribute('aria-current');});

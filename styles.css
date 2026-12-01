@@ -1107,6 +1107,49 @@ button.danger{background:var(--orange);border-color:var(--orange);color:#fff}
 .mt-gi{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;flex:none;background:var(--s,var(--accent-soft))}
 .mt-guide ul{margin:4px 0 18px;padding-left:22px;display:flex;flex-direction:column;gap:8px;max-width:62ch;font-size:1.02rem}
 header.top .tabs a{min-height:44px}
+.cl-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(22px,3vw,36px)}
+.cl-tabs button{min-height:44px;padding:9px 16px;background:var(--surface);border-color:var(--line);display:inline-flex;align-items:center;gap:8px}
+.cl-tabs button i{font-style:normal;font-size:.76rem;font-weight:800;color:var(--muted);background:var(--bg);border-radius:99px;padding:1px 8px}
+.cl-tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.cl-tabs button[aria-pressed="true"] i{background:rgba(255,255,255,.18);color:var(--surface)}
+.cl-head{margin:clamp(26px,4vw,44px) 0 16px}
+.cl-head:first-of-type{margin-top:0}
+.cl-head h2{font-size:clamp(1.4rem,2.6vw,1.9rem);letter-spacing:-.02em;outline:0}
+.cl-lede{margin:-6px 0 14px}
+.cl-grid,.cl-tests{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.cl-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cl-card{display:flex;flex-direction:column;gap:6px;background:var(--surface);border-radius:26px;padding:14px 14px 16px;box-shadow:var(--shadow);border:2px solid transparent;min-width:0}
+.cl-card.picked{border-color:var(--lime)}
+.cl-photo{aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:var(--bg);margin-bottom:8px}
+.cl-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.cl-photo span{display:grid;place-items:center;width:100%;height:100%;background:var(--s,var(--accent-soft));font-family:var(--display);font-weight:700;font-size:clamp(2rem,5vw,3rem);color:var(--ink)}
+.cl-card h3{font-size:1.2rem;line-height:1.2;padding-inline:4px}
+.cl-role{font-weight:700;color:var(--muted);font-size:.92rem;padding-inline:4px}
+.cl-chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 4px 0}
+.cl-chips span{font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--bg);color:var(--ink)}
+.cl-bio{font-size:.92rem;color:var(--ink);padding:4px 4px 0}
+.cl-foot{margin-top:auto;padding-top:12px}
+.cl-foot .mt-pick{width:100%}
+.cl-tests{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cl-tests li{background:var(--surface);border-radius:24px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.cl-tests h3{font-size:1.15rem}
+.cl-tests p{color:var(--muted)}
+.cl-tests+.foot{margin-top:12px}
+.cl-cta{margin-top:clamp(36px,5vw,64px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cl-cta h2{font-size:clamp(1.4rem,2.6vw,1.9rem)}
+body[data-view="our-team"] .site-foot{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+@media (max-width:1100px){.cl-grid,.cl-tests{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:820px){.cl-grid,.cl-tests{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cl-card{padding:10px 10px 14px;border-radius:22px}.cl-card h3{font-size:1.02rem}.cl-bio{display:none}}
+@media (max-width:720px){.cl-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.cl-tabs::-webkit-scrollbar{display:none}.cl-tabs button{flex:none}}
+@media (max-width:420px){.cl-tests{grid-template-columns:minmax(0,1fr)}}
+/* The logo (1 Dec 2026): a mark and a tighter wordmark. The mark is a P whose bowl holds a small dot, a child held. */
+.logo{gap:10px;font-size:1.55rem;font-weight:700;letter-spacing:-.035em;line-height:1}
+.logo svg{width:38px;height:38px;flex:none;border-radius:12px;box-shadow:0 6px 16px rgba(28,157,191,.28)}
+.logo>span{color:inherit}
+.logo>span b{font-weight:700;color:var(--lime-deep)}
+.site-foot .logo>span{color:#fff}
+.site-foot .logo>span b{color:#A9D95F}
+@media (max-width:520px){.logo{font-size:1.4rem}.logo svg{width:34px;height:34px;border-radius:11px}}
 img.mt-pic{object-fit:cover;object-position:50% 15%;background:var(--accent-soft)}
 .mt-card .mt-ava{width:92px;height:92px;border-radius:26px}
 .mt-row .mt-ava,.mt-grid .mt-ava{width:60px;height:60px;border-radius:18px}
