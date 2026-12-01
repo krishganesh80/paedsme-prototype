@@ -1380,20 +1380,33 @@ function mtCard(p,i){const c=p.c,why=mtWhy(p),tag=mtTag(p);
    <div class="mt-side">${mtPick(c)}</div></li>`;}
 const mtRow=(c,i,line)=>`<li class="mt-row${mt.chosen.includes(c.id)?' picked':''}">${mtFace(c,i)}<div class="mt-main"><h3>${esc(c.name)}</h3><p class="sub">${esc(line||c.role)}</p>${mtAbout(c)}</div><div class="mt-side">${mtPick(c)}</div></li>`;
 function mtChips(){const out=[];mtAsked().forEach(q=>{const o=mtOptions(q).find(x=>x.v===mt.a[q]);const label=o&&(o.chip!==undefined?o.chip:o.label);if(label)out.push(`<button type="button" class="mt-chip" data-mt="edit" data-q="${q}">${esc(label)} <span aria-hidden="true">✎</span><span class="sr"> change</span></button>`);});return out.join('');}
+let mtPct=0;const mtPctWas=p=>{const w=mtPct;mtPct=p;return w;};
 function mtQuestion(q){
   const offer=mtAvailable(q),asked=mtAsked().filter(k=>MT_ORDER.indexOf(k)<MT_ORDER.indexOf(q)).length,pct=Math.round(100*(MT_ORDER.indexOf(q)+1)/(MT_ORDER.length+1));
-  return `<div class="mt-q" id="mt-q" data-q="${q}"><div class="mt-bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
+  return `<div class="mt-q" id="mt-q" data-q="${q}"><div class="mt-bar" aria-hidden="true"><i style="width:${pct}%;--from:${mtPctWas(pct)}%"></i></div>
     <div class="mt-qhead"><span class="lab">Question ${asked+1}</span>${asked?'<button type="button" class="mt-back" data-mt="back">← Back</button>':''}</div>
     <h2 class="mt-h" id="mt-h" tabindex="-1">${MT_TITLE[q]}</h2>
     ${q==='who'?`<div class="mt-photos" role="group" aria-labelledby="mt-h">${offer.map(o=>`<button type="button" class="mt-photo" data-mt="answer" data-q="who" data-v="${o.v}" aria-pressed="${mt.a.who===o.v}"><img src="${o.photo}" alt="" width="720" height="540" decoding="async"><span><b>${esc(o.label)}</b><span>${esc(o.sub)}</span></span></button>`).join('')}</div>`:q==='area'?`<div class="mt-tiles" role="group" aria-labelledby="mt-h">${offer.map(o=>`<button type="button" class="mt-tile" data-mt="answer" data-q="area" data-v="${o.v}" aria-pressed="${mt.a.area===o.v}"><span class="mt-ti" aria-hidden="true">${ICO(MT_ICON[o.v]||'')}</span><b>${esc(o.label)}</b><span>${esc(o.sub||'')}</span></button>`).join('')}</div>`:`<div class="mt-opts${offer.length>5?' many':''}" role="group" aria-labelledby="mt-h">${offer.map(o=>`<button type="button" class="mt-opt" data-mt="answer" data-q="${q}" data-v="${esc(o.v)}" aria-pressed="${mt.a[q]===o.v}"><b>${esc(o.label)}</b>${o.sub?`<span>${esc(o.sub)}</span>`:''}</button>`).join('')}</div>`}</div>`;}
+/* Booking (2 Dec 2026): the same request form ADHDme uses (the Request-to-Book app), under the PaedsMe name. A parent fills in a short
+   form for one clinician; the clinic is emailed and contacts the family. MT_BOOK_APP is where that app is deployed. It is EMPTY until
+   the app is live, so the public site keeps the referral steps and never shows a button that leads nowhere. On a dev server the form
+   runs at localhost:3211 (`npm run dev:demo:paedsme` in the app). The ids are uuid5(NAMESPACE_URL, 'https://paedsme/clinicians/' + id);
+   the app holds the same ones (supabase/paedsme-clinicians.sql) and its tests guard them. Never change an id on one side only. */
+const MT_BOOK_APP='';
+const MT_BOOK={'harry-singh':'78dc7b8a-f201-5e61-b90e-a28b5a9aa87e','yeeshu-singh-sudan':'0734c818-cbf4-50bf-8c3d-1d593d963b76','david-coman':'817f5df2-a167-5c4e-8b7b-d43268676e69','amol-moray':'ff5f1945-e974-55d8-a064-c29060e0ca76','sameer-dal':'477fbdc4-8bee-54f7-aebc-9327cd25c803','upasana-kapoor':'476e518d-661f-524b-ad9c-7d03db860394','randal-moldrich':'56f892f6-758e-5f9b-a1d9-eaebce4dfd49','rishi-bolia':'faa1066b-6b77-52a0-a1f3-394f0641789f','imali-yapa-kulatunga':'678e5801-82d9-5084-910d-c24436f24246','leith-stewart':'39f89e67-6505-5f00-8afd-ef699137db99','ravi-tankala':'65284018-edd8-5dd2-b669-c776dd55a35a','shilpa-marathe':'fcf78317-d15e-5c68-b1ba-4b0049ffde3b','rohan-malik':'db406e9e-aa99-5c0e-91c0-0344d2d705bb','irene-skiathitis':'1551d47a-acb4-5d02-8738-f88d4894095a','harini-sundaraman':'13bdb716-626a-5322-a46a-eb8343a777fc','helen-buntain':'e8ede619-918a-596c-a939-5054924786f4'};
+const mtBookBase=()=>/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://localhost:3211':MT_BOOK_APP;
+const mtBookHref=id=>{const base=mtBookBase();if(!base||!MT_BOOK[id])return '';let click='';try{click=crypto.randomUUID();}catch(e){}
+  return base+'/clinicians/'+MT_BOOK[id]+'/request?'+(click?'click_id='+click+'&':'')+'utm_source=paedsme&utm_medium=referral&utm_campaign=match';};
 function mtRequest(){const names=mt.chosen.map(id=>TEAM.find(c=>c.id===id)).filter(Boolean);
   return `<section class="panel mt-req" id="mt-req" tabindex="-1"><h2>Your shortlist</h2>
-   <ul class="mt-short">${names.map(c=>`<li><b>${esc(c.name)}</b><span class="sub">${esc(c.role)}</span></li>`).join('')}</ul>
+   ${mtBookBase()?`<p class="sub">Send a request to each clinician you chose. The clinic then contacts you. It takes about a minute.</p>
+   <ul class="mt-short mt-book">${names.map(c=>`<li><span><b>${esc(c.name)}</b><span class="sub">${esc(c.role)}</span></span><a class="btn primary cta" href="${mtBookHref(c.id)}" target="_blank" rel="noopener" data-book="${c.id}">Request an appointment ${ARROW}</a></li>`).join('')}</ul>
+   <div class="cta-row"><button type="button" data-mt="req-close">Back to the list</button></div></section>`:`<ul class="mt-short">${names.map(c=>`<li><b>${esc(c.name)}</b><span class="sub">${esc(c.role)}</span></li>`).join('')}</ul>
    <p class="note"><b>Nothing has been sent.</b> Online requests aren’t switched on yet.</p>
    <h3>To book now</h3>
    <ol class="mt-steps"><li>Ask your GP for a referral to the clinician you chose at ${esc(CLINIC.name)}.</li><li>The clinic reviews the referral. Allow about two weeks.</li><li>The clinic calls you to set a time.</li></ol>
    ${names.some(c=>c.own)?'<p class="sub">Some clinicians take bookings through their own rooms. The clinic will point you to them.</p>':''}
-   <div class="cta-row"><button type="button" class="primary cta" data-mt="copy">Copy this for my GP</button><a class="btn cta" href="${CLINIC.url}" target="_blank" rel="noopener">The clinic’s website</a><button type="button" data-mt="req-close">Back to the list</button></div></section>`;}
+   <div class="cta-row"><button type="button" class="primary cta" data-mt="copy">Copy this for my GP</button><a class="btn cta" href="${CLINIC.url}" target="_blank" rel="noopener">The clinic’s website</a><button type="button" data-mt="req-close">Back to the list</button></div></section>`}`;}
 const mtGpText=()=>{const names=mt.chosen.map(id=>TEAM.find(c=>c.id===id)).filter(Boolean);
   return 'Referral request\n\nWe would like a referral to:\n'+names.map(c=>'- '+c.name+', '+c.role).join('\n')+'\n\nClinic: '+CLINIC.name+'\n'+CLINIC.url+'\n';};
 function mtResultsView(){
@@ -1401,7 +1414,7 @@ function mtResultsView(){
   return `<section class="sec mt-res" id="mt-res"><div class="wrap">
     <div class="sec-head"><span class="kick">Your matches</span><h2 id="mt-res-h" tabindex="-1">${n===1?'One clinician fits':'Your top '+(r.top.length===3?'three':r.top.length)}</h2><p>Choose up to three, then ask for an appointment.</p></div>
     ${r.note?`<p class="note mt-note">${esc(r.note)}</p>`:''}
-    <ol class="mt-list">${r.top.map(mtCard).join('')}</ol>
+    <ol class="mt-list${mt.arrive?' arrive':''}">${r.top.map(mtCard).join('')}</ol>
     ${r.more.length?`<h3 class="mt-sub">More matches</h3><ul class="mt-rows">${r.more.map((p,i)=>mtRow(p.c,i+3,mtWhy(p)[0])).join('')}</ul>`:''}
     ${r.others.length?`<h3 class="mt-sub">Other clinicians</h3><p class="sub">They mostly see other concerns. You can still choose one.</p><ul class="mt-rows">${r.others.map((c,i)=>mtRow(c,i+1)).join('')}</ul>`:''}
     <p class="foot mt-rooms">${MT_W.rooms}</p>
@@ -1502,7 +1515,7 @@ function profilePage(id){
    <div class="pf-top"><div class="cl-photo">${MT_PHOTOS.includes(c.id)?`<img src="img/team-${c.id}.jpg" alt="Portrait of ${esc(c.name)}" width="400" height="400">`:`<span aria-hidden="true">${mtInit(c)}</span>`}</div>
     <div class="pf-head"><h1>${esc(c.name)}</h1><p class="pf-role">${esc(c.role)}</p>${c.quals?`<p class="sub">${esc(c.quals)}</p>`:''}
      ${chips.length?`<p class="cl-chips">${chips.map(x=>`<span>${esc(x)}</span>`).join('')}</p>`:''}
-     <div class="cta-row">${adult?'':mtPick(c)}<a class="btn cta" href="#home">Find a paediatrician</a></div></div></div>
+     <div class="cta-row">${!adult&&mtBookHref(c.id)?`<a class="btn primary cta" href="${mtBookHref(c.id)}" target="_blank" rel="noopener" data-book="${c.id}">Request an appointment ${ARROW}</a>`:''}${adult?'':mtPick(c)}<a class="btn cta" href="#home">Find a paediatrician</a></div></div></div>
    <div class="pf-body">
     <section class="pf-sec pf-about"><h2>About</h2>${B.about?B.about.map(x=>`<p>${esc(x)}</p>`).join(''):'<p>A fuller profile is on its way.</p>'}${B.personal?`<p>${esc(B.personal)}</p>`:''}</section>
     ${sec('What a visit includes',B.visit)}${sec('Areas of interest',B.interests)}${sec('Extra training',B.extra)}${sec('Training and background',B.training)}${sec('Teaching, research and other roles',B.roles)}${sec('Good to know',know)}
@@ -1545,9 +1558,19 @@ function teamLearn(){
    <div class="cta-row"><a class="btn primary cta" href="#home">Find a paediatrician ${ARROW}</a></div>
   </div></section>`;
 }
+/* Scroll reveals (2 Dec 2026). Things below the fold rise into place as they are scrolled to. Anything already on screen when the page
+   is drawn is left alone, so a tap that redraws the page never makes the screen jump or replay. Off under reduced motion, and without
+   the observer everything is simply there. */
+const RV_SEL=['.sec-head','.mt-how>li','.mt-rows>li','.mt-list>li','.cl-grid>li','.cl-tests>li','.mt-guide','.pf-sec','.pf-more','.closer','.cl-cta'].map(x=>'#view '+x).join(',');
+const rvIO=typeof IntersectionObserver!=='undefined'&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)
+  ?new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rv-in');rvIO.unobserve(e.target);}});},{rootMargin:'0px 0px -5% 0px'}):null;
+function mtReveal(){if(!rvIO)return;const h=window.innerHeight;let n=0;
+  document.querySelectorAll(RV_SEL).forEach(el=>{if(el.classList.contains('rv'))return;const r=el.getBoundingClientRect();
+    if(r.top>h*0.94){el.classList.add('rv');el.style.setProperty('--rvd',(n++%4)*70+'ms');rvIO.observe(el);}});}
+if(typeof MutationObserver!=='undefined'&&document.getElementById('view'))new MutationObserver(mtReveal).observe(document.getElementById('view'),{childList:true});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-mt]');if(!b)return;const a=b.dataset.mt;let to=null;
-  if(a==='answer'){mtAnswer(b.dataset.q,b.dataset.v);to=mtScreen()==='results'?'mt-res-h':'mt-h';}
+  if(a==='answer'){mtAnswer(b.dataset.q,b.dataset.v);to=mtScreen()==='results'?'mt-res-h':'mt-h';if(to==='mt-res-h')mt.arrive=true;}
   else if(a==='back'){mtBack();to='mt-h';}
   else if(a==='edit'){if(MT_ORDER.includes(b.dataset.q)){mt.edit=b.dataset.q;mt.req=false;to='mt-h';}}
   else if(a==='restart'){mtRestart();to='mt-h';}
@@ -1559,7 +1582,9 @@ document.addEventListener('click',e=>{
   else if(a==='req-close'){mt.req=false;to='mt-res-h';}
   else if(a==='copy'){const t=mtGpText();try{navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it into a message for your GP.'),()=>toast('Could not copy. Write the names down instead.'));}catch(err){toast('Could not copy. Write the names down instead.');}return;}
   else return;
-  const y=window.pageYOffset;render();
+  const y=window.pageYOffset,hadDock=!!document.querySelector('.mt-dock');render();mt.arrive=false;
+  {const d=document.querySelector('.mt-dock');if(d&&!hadDock)d.classList.add('in');}
+  if(a==='pick'){const pb=document.querySelector('[data-mt="pick"][data-id="'+b.dataset.id+'"].on');if(pb)pb.classList.add('pop');const d=document.querySelector('.mt-dock');if(d)d.classList.add('bump');}
   const el=to&&document.getElementById(to);
   if(el){el.focus({preventScroll:true});const r=el.getBoundingClientRect(),bar=document.querySelector('.top'),top=(bar?bar.offsetHeight:0)+12;
     if(r.top<top||r.top>window.innerHeight*0.6)window.scrollTo(0,Math.max(0,window.pageYOffset+r.top-top-(to==='mt-h'?90:0)));}

@@ -1107,6 +1107,10 @@ button.danger{background:var(--orange);border-color:var(--orange);color:#fff}
 .mt-gi{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;flex:none;background:var(--s,var(--accent-soft))}
 .mt-guide ul{margin:4px 0 18px;padding-left:22px;display:flex;flex-direction:column;gap:8px;max-width:62ch;font-size:1.02rem}
 header.top .tabs a{min-height:44px}
+.mt-book li{flex-direction:row;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.mt-book li:last-child{border-bottom:0}
+.mt-book li>span{display:flex;flex-direction:column;min-width:0}
+.mt-book a.cta{text-decoration:none}
 a.cl-more{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 a.cl-photo{display:block}
 .cl-card h3 a,.pf-more h3 a{color:inherit;text-decoration:none}
@@ -1242,3 +1246,60 @@ body[data-view="home"] .site-foot{padding-bottom:calc(120px + env(safe-area-inse
  .mt-dock .cta{padding:12px 16px;font-size:.95rem}
 }
 @media (prefers-reduced-motion:reduce){.mt-opt:hover{transform:none}.mt-bar i{transition:none}}
+
+/* ---------- Motion and touch (2 Dec 2026): small, quick movements that make the site pleasant to use. All of it is off under reduced motion. ---------- */
+.rv{opacity:0;transform:translateY(24px)}
+.rv.rv-in{opacity:1;transform:none;transition:opacity .6s ease var(--rvd,0ms),transform .6s cubic-bezier(.2,.7,.2,1) var(--rvd,0ms)}
+@keyframes mtIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes mtGrow{from{width:var(--from,0%)}}
+@keyframes mtPop{0%{transform:scale(1)}45%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes mtRise{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes mtRiseFlat{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes mtCardIn{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
+.mt-q .mt-h{animation:mtIn .32s ease both}
+.mt-q .mt-photo,.mt-q .mt-tile,.mt-q .mt-opt{animation:mtIn .36s ease both}
+.mt-q :is(.mt-photo,.mt-tile,.mt-opt):nth-child(1){animation-delay:.04s}
+.mt-q :is(.mt-photo,.mt-tile,.mt-opt):nth-child(2){animation-delay:.08s}
+.mt-q :is(.mt-photo,.mt-tile,.mt-opt):nth-child(3){animation-delay:.12s}
+.mt-q :is(.mt-photo,.mt-tile,.mt-opt):nth-child(4){animation-delay:.16s}
+.mt-q :is(.mt-photo,.mt-tile,.mt-opt):nth-child(5){animation-delay:.2s}
+.mt-q :is(.mt-photo,.mt-tile,.mt-opt):nth-child(n+6){animation-delay:.24s}
+.mt-bar i{animation:mtGrow .5s cubic-bezier(.2,.7,.2,1) both}
+.mt-list.arrive>li{animation:mtCardIn .55s cubic-bezier(.2,.7,.2,1) both}
+.mt-list.arrive>li:nth-child(2){animation-delay:.12s}
+.mt-list.arrive>li:nth-child(3){animation-delay:.24s}
+.mt-pick.pop{animation:mtPop .32s ease}
+.mt-dock.in{animation:mtRise .35s cubic-bezier(.2,.7,.2,1) both}
+.mt-dock.bump b{display:inline-block;animation:mtPop .32s ease}
+.mt-photo img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.cl-photo img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.cl-card,.mt-card,.mt-row{transition:transform .2s ease,box-shadow .2s ease,border-color .15s}
+/* Hover lifts only where there is a real pointer, so nothing sticks after a tap on a phone or tablet. */
+@media (hover:hover) and (pointer:fine){
+ .mt-photo:hover img{transform:scale(1.05)}
+ .cl-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+ .cl-card:hover .cl-photo img{transform:scale(1.04)}
+ .mt-card:hover{box-shadow:var(--shadow-lg)}
+}
+@media (hover:none){.mt-opt:hover,.mt-tile:hover,.mt-photo:hover,.doc:hover{transform:none}}
+/* A tap answers with a small press. */
+.mt-photo:active,.mt-tile:active,.mt-opt:active,.mt-pick:active,.cl-tabs button:active,.cta:active,.mt-chip:active{transform:scale(.97)}
+.mt-photo,.mt-tile,.mt-opt,.mt-pick,.cl-tabs button,.mt-chip{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media (max-width:720px){.mt-dock.in{animation-name:mtRiseFlat}}
+/* iPads and small laptops (a bit over 1000px wide): four photo cards stay in a row, tiles and team cards get room to breathe. */
+@media (min-width:721px) and (max-width:1100px){
+ .mt-box,.mt-box:has(.mt-photos),.mt-box:has(.mt-tiles){max-width:min(980px,100%)}
+ .pf-top{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+}
+/* Small phones. */
+@media (max-width:380px){
+ .mt-card{padding:14px}
+ .mt-photo b{font-size:1rem}.mt-tile b{font-size:.96rem}
+ .cl-card h3{font-size:.96rem}.cl-role{font-size:.84rem}
+}
+@media (prefers-reduced-motion:reduce){
+ .rv{opacity:1;transform:none}
+ .mt-q .mt-h,.mt-q .mt-photo,.mt-q .mt-tile,.mt-q .mt-opt,.mt-bar i,.mt-list.arrive>li,.mt-pick.pop,.mt-dock.in,.mt-dock.bump b{animation:none}
+ .mt-photo img,.cl-photo img,.cl-card,.mt-card,.mt-row{transition:none}
+ .mt-photo:active,.mt-tile:active,.mt-opt:active,.mt-pick:active,.cl-tabs button:active,.cta:active,.mt-chip:active{transform:none}
+}
