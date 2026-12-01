@@ -1241,16 +1241,27 @@ const MT_NEED=[{v:'eeg',area:'brain',label:'An EEG',sub:'A brain wave test',chip
 const MT_PREF=[{v:'short',label:'A short wait',chip:'A short wait'},{v:'parents',label:'Being part of every decision',chip:'Part of every decision'},{v:'hospital',label:'Also works at a children’s hospital',chip:'Children’s hospital'},{v:'teach',label:'Teaches or does research',chip:'Teaches or researches'},{v:'years',label:'Many years of experience',chip:'Many years of experience'},{v:'any',label:'Nothing in particular',chip:''}];
 /* What it is about. The parent picks; the page never works it out for them. `only` limits an answer to some ages. */
 const MT_AREAS=[
- {key:'general',label:'General health, or not sure',chip:'General health'},
- {key:'dev',label:'Development, behaviour or learning',chip:'Development, behaviour or learning',aspects:[['autism','Autism'],['adhd','Attention or ADHD'],['learning','Learning'],['behaviour','Behaviour'],['delay','Talking, moving or playing']]},
- {key:'brain',label:'Seizures, headaches or movement',chip:'Seizures, headaches or movement',aspects:[['seizures','Seizures or epilepsy'],['hard','Epilepsy that is hard to control'],['headache','Headaches'],['movement','Movement or muscles'],['cp','Cerebral palsy']]},
- {key:'heart',label:'Heart',chip:'Heart'},
- {key:'tummy',label:'Tummy, bowel or eating',chip:'Tummy, bowel or eating',aspects:[['constipation','Constipation'],['reflux','Reflux'],['pain','Tummy pain'],['coeliac','Coeliac disease'],['ibd','Inflammatory bowel disease'],['eating','Eating and nutrition']]},
- {key:'breathing',label:'Breathing, asthma or allergy',chip:'Breathing, asthma or allergy',aspects:[['asthma','Asthma'],['allergy','Allergy'],['long','Long-term breathing problems']]},
- {key:'newborn',label:'A newborn baby',chip:'A newborn baby',only:['baby']},
- {key:'skills',label:'Everyday skills, coordination or sensory needs',chip:'Everyday skills',aspects:[['motor','Movement and coordination'],['sensory','Sensory needs'],['play','Play and getting along']]},
- {key:'mind',label:'Feelings, worries or mood',chip:'Feelings, worries or mood'},
- {key:'genetic',label:'A genetic or metabolic condition',chip:'Genetic or metabolic'}];
+ {key:'general',label:'Not sure',sub:'Or general health',chip:'General health'},
+ {key:'dev',label:'Development',sub:'Learning or behaviour',chip:'Development',aspects:[['autism','Autism'],['adhd','Attention or ADHD'],['learning','Learning'],['behaviour','Behaviour'],['delay','Talking, moving or playing']]},
+ {key:'brain',label:'Brain',sub:'Seizures or headaches',chip:'Brain',aspects:[['seizures','Seizures or epilepsy'],['hard','Epilepsy that is hard to control'],['headache','Headaches'],['movement','Movement or muscles'],['cp','Cerebral palsy']]},
+ {key:'heart',label:'Heart',sub:'Heart and circulation',chip:'Heart'},
+ {key:'tummy',label:'Tummy',sub:'Bowel or eating',chip:'Tummy',aspects:[['constipation','Constipation'],['reflux','Reflux'],['pain','Tummy pain'],['coeliac','Coeliac disease'],['ibd','Inflammatory bowel disease'],['eating','Eating and nutrition']]},
+ {key:'breathing',label:'Breathing',sub:'Asthma or allergy',chip:'Breathing',aspects:[['asthma','Asthma'],['allergy','Allergy'],['long','Long-term breathing problems']]},
+ {key:'newborn',label:'Newborn',sub:'A new baby',chip:'Newborn',only:['baby']},
+ {key:'skills',label:'Everyday skills',sub:'Movement or senses',chip:'Everyday skills',aspects:[['motor','Movement and coordination'],['sensory','Sensory needs'],['play','Play and getting along']]},
+ {key:'mind',label:'Feelings',sub:'Worries or mood',chip:'Feelings'},
+ {key:'genetic',label:'Genes',sub:'Genetic or metabolic',chip:'Genes'}];
+/* One small picture for each area, so the choice can be made at a glance (the founder asked for this step to be simpler). */
+const MT_ICON={general:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.9"/><circle cx="12" cy="16.9" r=".7" fill="currentColor"/>',
+ dev:'<rect x="4" y="12.5" width="7" height="7" rx="1.5"/><rect x="13" y="12.5" width="7" height="7" rx="1.5"/><rect x="8.5" y="4" width="7" height="7" rx="1.5"/>',
+ brain:'<path d="M12 5.6c-1-1.6-3.6-1.7-4.6 0-1.9.2-3 2-2.3 3.7-1.3 1-1.3 3 0 4-.5 1.8.8 3.5 2.6 3.5.9 1.6 3.3 1.6 4.3.1z"/><path d="M12 5.6c1-1.6 3.6-1.7 4.6 0 1.9.2 3 2 2.3 3.7 1.3 1 1.3 3 0 4 .5 1.8-.8 3.5-2.6 3.5-.9 1.6-3.3 1.6-4.3.1"/>',
+ heart:'<path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z"/>',
+ tummy:'<path d="M8.5 3.5V7c0 1.8 1.3 3.1 3 3.1H13c3 0 5.5 2.3 5.5 5.2S16.100 20.500 13 20.500C9.300 20.500 6 18.200 6 15"/>',
+ breathing:'<path d="M12 4v8"/><path d="M12 12c-1.500-2-3.500-3-4.500-2.500C5.500 10.500 4 14 4 17.500 4 19 5 20 6.500 20S10 19 10 17v-3.500"/><path d="M12 12c1.500-2 3.500-3 4.500-2.500 2 1 3.500 4.500 3.500 8 0 1.500-1 2.500-2.500 2.500S14 19 14 17v-3.500"/>',
+ newborn:'<circle cx="12" cy="13" r="7.500"/><path d="M12 5.500c0-1.600 1.100-2.600 2.300-2.200"/><path d="M9.500 15.500c.8.900 1.600 1.300 2.500 1.300s1.700-.4 2.500-1.300"/><circle cx="9.500" cy="12" r=".7" fill="currentColor"/><circle cx="14.500" cy="12" r=".7" fill="currentColor"/>',
+ skills:'<circle cx="12" cy="5" r="2"/><path d="M12 7.500V13M7.500 10.500 12 9l4.500 2M12 13l-3 6.500M12 13l3 6.500"/>',
+ mind:'<circle cx="12" cy="12" r="9"/><path d="M8.500 14c1 1.500 2.200 2.200 3.500 2.200s2.500-.7 3.500-2.200"/><circle cx="9" cy="10" r=".7" fill="currentColor"/><circle cx="15" cy="10" r=".7" fill="currentColor"/>',
+ genetic:'<path d="M8 3c0 5 8 5 8 9s-8 4-8 9"/><path d="M16 3c0 5-8 5-8 9s8 4 8 9"/><path d="M9.500 6.500h5M9.500 17.500h5"/>'};
 const MT_ORDER=['who','area','aspect','help','need','pref','lang','where'];
 const MT_TITLE={who:'Who is it for?',area:'What is it about?',aspect:'Which part of it?',help:'What kind of help?',need:'Do you need a test or assessment?',pref:'What matters most to you?',lang:'Preferred language?',where:'Where would you like to be seen?'};
 const MT_LANGS=[...new Set(TEAM.flatMap(c=>c.langs))].sort();
@@ -1274,7 +1285,7 @@ function mtPool(upto){const stop=upto?MT_ORDER.indexOf(upto):MT_ORDER.length;
   return TEAM.filter(c=>{for(let i=0;i<stop;i++){const q=MT_ORDER[i];if(mt.a[q]!==undefined&&MT_FITS[q]&&!MT_FITS[q](c))return false;}return true;});}
 function mtOptions(q){
   if(q==='who')return MT_WHO;
-  if(q==='area')return MT_AREAS.map(a=>({v:a.key,label:a.label,chip:a.chip}));
+  if(q==='area')return MT_AREAS.map(a=>({v:a.key,label:a.label,sub:a.sub,chip:a.chip}));
   if(q==='aspect'){const A=mtArea(mt.a.area);return (A&&A.aspects?A.aspects.map(([k,l])=>({v:A.key+':'+k,label:l,chip:l})):[]).concat([{v:'any',label:'Something else',chip:''}]);}
   if(q==='help')return MT_HELP;if(q==='need')return MT_NEED;if(q==='pref')return MT_PREF;
   if(q==='lang')return [{v:'any',label:'English is fine',chip:''}].concat(MT_LANGS.map(l=>({v:l,label:l,chip:'Speaks '+l})));
@@ -1371,7 +1382,7 @@ function mtQuestion(q){
   return `<div class="mt-q" id="mt-q" data-q="${q}"><div class="mt-bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
     <div class="mt-qhead"><span class="lab">Question ${asked+1}</span>${asked?'<button type="button" class="mt-back" data-mt="back">← Back</button>':''}</div>
     <h2 class="mt-h" id="mt-h" tabindex="-1">${MT_TITLE[q]}</h2>
-    ${q==='who'?`<div class="mt-photos" role="group" aria-labelledby="mt-h">${offer.map(o=>`<button type="button" class="mt-photo" data-mt="answer" data-q="who" data-v="${o.v}" aria-pressed="${mt.a.who===o.v}"><img src="${o.photo}" alt="" width="720" height="540" decoding="async"><span><b>${esc(o.label)}</b><span>${esc(o.sub)}</span></span></button>`).join('')}</div>`:`<div class="mt-opts${offer.length>5?' many':''}" role="group" aria-labelledby="mt-h">${offer.map(o=>`<button type="button" class="mt-opt" data-mt="answer" data-q="${q}" data-v="${esc(o.v)}" aria-pressed="${mt.a[q]===o.v}"><b>${esc(o.label)}</b>${o.sub?`<span>${esc(o.sub)}</span>`:''}</button>`).join('')}</div>`}</div>`;}
+    ${q==='who'?`<div class="mt-photos" role="group" aria-labelledby="mt-h">${offer.map(o=>`<button type="button" class="mt-photo" data-mt="answer" data-q="who" data-v="${o.v}" aria-pressed="${mt.a.who===o.v}"><img src="${o.photo}" alt="" width="720" height="540" decoding="async"><span><b>${esc(o.label)}</b><span>${esc(o.sub)}</span></span></button>`).join('')}</div>`:q==='area'?`<div class="mt-tiles" role="group" aria-labelledby="mt-h">${offer.map(o=>`<button type="button" class="mt-tile" data-mt="answer" data-q="area" data-v="${o.v}" aria-pressed="${mt.a.area===o.v}"><span class="mt-ti" aria-hidden="true">${ICO(MT_ICON[o.v]||'')}</span><b>${esc(o.label)}</b><span>${esc(o.sub||'')}</span></button>`).join('')}</div>`:`<div class="mt-opts${offer.length>5?' many':''}" role="group" aria-labelledby="mt-h">${offer.map(o=>`<button type="button" class="mt-opt" data-mt="answer" data-q="${q}" data-v="${esc(o.v)}" aria-pressed="${mt.a[q]===o.v}"><b>${esc(o.label)}</b>${o.sub?`<span>${esc(o.sub)}</span>`:''}</button>`).join('')}</div>`}</div>`;}
 function mtRequest(){const names=mt.chosen.map(id=>TEAM.find(c=>c.id===id)).filter(Boolean);
   return `<section class="panel mt-req" id="mt-req" tabindex="-1"><h2>Your shortlist</h2>
    <ul class="mt-short">${names.map(c=>`<li><b>${esc(c.name)}</b><span class="sub">${esc(c.role)}</span></li>`).join('')}</ul>
@@ -1423,7 +1434,32 @@ function clCard(c,i,adult){const chips=[];
     <h3>${esc(c.name)}</h3><p class="cl-role">${esc(c.role)}</p>
     ${chips.length?`<p class="cl-chips">${chips.map(x=>`<span>${esc(x)}</span>`).join('')}</p>`:''}
     ${c.bio?`<p class="cl-bio">${esc(c.bio)}</p>`:''}
-    <div class="cl-foot">${adult?'<span class="chip quiet">Adult care</span>':mtPick(c)}</div></li>`;}
+    <div class="cl-foot"><button type="button" class="cl-more" data-mt="profile" data-id="${c.id}" aria-haspopup="dialog">Full bio</button>${adult?'':mtPick(c)}</div></li>`;}
+const clChips=c=>{const chips=[];
+  if(c.ages&&c.ages.length<4)chips.push(c.id==='leith-stewart'?'Ages 2 to 12':'Children and teenagers');
+  if(c.rooms&&c.rooms.length)chips.push(c.rooms.join(' · '));
+  (c.langs||[]).forEach(l=>chips.push('Speaks '+l));
+  if(c.days)chips.push(c.days);return chips;};
+/* The full profile, opened from a card. Everything in it is already on the clinician's own page; nothing is added. */
+function clProfile(){
+  const c=TEAM.find(x=>x.id===mt.open)||CL_ADULT.find(x=>x.id===mt.open);if(!c)return '';
+  const adult=!TEAM.includes(c),uniq=a=>a.filter((x,i)=>x&&a.indexOf(x)===i);
+  const areas=adult?[]:uniq(Object.values(c.fit).map(x=>x[1]).concat(Object.values(c.asp))).filter(x=>x.toLowerCase()!==c.role.toLowerCase()).slice(0,9);
+  const know=adult?['For young people moving from children’s care to adult care']:uniq(Object.values(c.pref||{}).concat(Object.values(c.tests||{})));
+  if(c.rooms&&c.rooms.length)know.push('Consults '+mtRooms(c));else know.push('Consults at '+CLINIC.name);
+  if(c.days)know.push('Works '+c.days);
+  if((c.langs||[]).length)know.push('Also speaks '+c.langs.join(' and '));
+  if(c.own)know.push('Appointments are booked through this clinician’s own rooms');
+  const chips=clChips(c);
+  return `<div class="cl-modal" data-mt="profile-close"><section class="cl-prof" role="dialog" aria-modal="true" aria-labelledby="cl-prof-h">
+    <button type="button" class="cl-x" data-mt="profile-close" aria-label="Close">×</button>
+    <div class="cl-prof-top"><div class="cl-photo">${MT_PHOTOS.includes(c.id)?`<img src="img/team-${c.id}.jpg" alt="" width="400" height="400">`:`<span aria-hidden="true">${mtInit(c)}</span>`}</div>
+     <div><h2 id="cl-prof-h" tabindex="-1">${esc(c.name)}</h2><p class="cl-role">${esc(c.role)}</p>${c.quals?`<p class="sub">${esc(c.quals)}</p>`:''}${chips.length?`<p class="cl-chips">${chips.map(x=>`<span>${esc(x)}</span>`).join('')}</p>`:''}</div></div>
+    <h3>About</h3><p>${c.bio?esc(c.bio):'A fuller profile is on its way.'}</p>
+    ${areas.length?`<h3>Areas of interest</h3><ul>${areas.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+    <h3>Good to know</h3><ul>${know.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    ${c.bio?'<p class="foot">From the clinician’s page on the clinic’s website.</p>':''}
+    <div class="cl-prof-acts">${adult?'':mtPick(c)}<button type="button" data-mt="profile-close">Close</button></div></section></div>`;}
 function teamPage(){
   const g=CL_GROUPS.some(x=>x.key===mt.group)?mt.group:'all',G=CL_GROUPS.find(x=>x.key===g);
   const people=g==='all'?TEAM:TEAM.filter(c=>c.groups.includes(g)),count=k=>k==='tests'?CL_TESTS.length:k==='adult'?CL_ADULT.length:TEAM.filter(c=>c.groups.includes(k)).length;
@@ -1437,7 +1473,7 @@ function teamPage(){
    ${g==='all'?`<div class="cl-head"><h2>Tests</h2><p class="sub">Brain and heart tests</p></div>${tests}<div class="cl-head"><h2>Moving to adult care</h2><p class="sub">Transition clinic</p></div>${adult}`:''}
    ${mt.req&&mt.chosen.length?mtRequest():''}
    <div class="cl-cta"><h2>Not sure who to see?</h2><p class="sub">Answer a few questions and we’ll show who fits.</p><a class="btn primary cta" href="#home">Find a paediatrician ${ARROW}</a></div>
-  </div></section>${mtDock()}`;
+  </div></section>${mtDock()}${clProfile()}`;
 }
 /* Learn (1 Dec 2026): guides written by the PaedsMe team. Practical steps only: how to get seen, what to bring, what things cost.
    Nothing here says what a symptom is or what to do about one. Health content needs a paediatrician to write and sign it first. */
@@ -1457,8 +1493,14 @@ function teamLearn(){
    <div class="cta-row"><a class="btn primary cta" href="#home">Find a paediatrician ${ARROW}</a></div>
   </div></section>`;
 }
+const clSync=()=>{document.body.classList.toggle('cl-open',!!mt.open);};
+function clClose(){if(!mt.open)return;const id=mt.open;mt.open=null;const y=window.pageYOffset;render();clSync();window.scrollTo(0,y);const back=document.querySelector('[data-mt="profile"][data-id="'+id+'"]');if(back)back.focus({preventScroll:true});}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mt.open)clClose();});
+window.addEventListener('hashchange',()=>{mt.open=null;clSync();});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-mt]');if(!b)return;const a=b.dataset.mt;let to=null;
+  if(a==='profile'){mt.open=b.dataset.id;const y=window.pageYOffset;render();clSync();window.scrollTo(0,y);const h=document.getElementById('cl-prof-h');if(h)h.focus({preventScroll:true});return;}
+  if(a==='profile-close'){if(b.classList.contains('cl-modal')&&e.target!==b)return;clClose();return;}
   if(a==='answer'){mtAnswer(b.dataset.q,b.dataset.v);to=mtScreen()==='results'?'mt-res-h':'mt-h';}
   else if(a==='back'){mtBack();to='mt-h';}
   else if(a==='edit'){if(MT_ORDER.includes(b.dataset.q)){mt.edit=b.dataset.q;mt.req=false;to='mt-h';}}
@@ -1478,7 +1520,7 @@ document.addEventListener('click',e=>{
   else window.scrollTo(0,y);
 });
 
-const HERO={home:'img/hero-home.jpg','our-team':'img/hero-find-care.jpg',talk:'img/hero-talk.jpg','find-care':'img/hero-find-care.jpg','adhd-care':'img/hero-adhd-care.jpg',learn:'img/hero-learn.jpg',urgent:'img/hero-urgent.jpg','get-app':'img/hero-get-app.jpg'};
+const HERO={home:'img/hero-home.jpg?v=2','our-team':'img/hero-find-care.jpg?v=2',talk:'img/hero-talk.jpg?v=2','find-care':'img/hero-find-care.jpg?v=2','adhd-care':'img/hero-adhd-care.jpg',learn:'img/hero-learn.jpg',urgent:'img/hero-urgent.jpg','get-app':'img/hero-get-app.jpg'};
 const heroOk={};
 function paintHero(){const v=view(),b=document.querySelector('#view .band');if(!b||!heroOk[v])return;
   /* A band with a form or a card on its right shows the photo as a picture under the words; the others carry it behind them. */
